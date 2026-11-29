@@ -1,6 +1,7 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, type Crumb } from "@/lib/seo";
 import { jsonLd } from "@/lib/jsonLd";
 
 export function PageHeader({
@@ -9,6 +10,7 @@ export function PageHeader({
   subtitle,
   crumb,
   path,
+  parents = [],
 }: {
   eyebrow: string;
   title: string;
@@ -16,11 +18,10 @@ export function PageHeader({
   crumb: string;
   /** Path of this page, e.g. "/about" — used for BreadcrumbList JSON-LD. */
   path: string;
+  /** Levels between Home and this page, e.g. [{ name: "Licenses", path: "/licenses" }]. */
+  parents?: Crumb[];
 }) {
-  const crumbsLd = breadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: crumb, path },
-  ]);
+  const crumbsLd = breadcrumbJsonLd([{ name: "Home", path: "/" }, ...parents, { name: crumb, path }]);
 
   return (
     <section className="roof-bottom relative overflow-hidden bg-ink pt-28 pb-20 text-white md:pt-36 md:pb-24">
@@ -32,11 +33,19 @@ export function PageHeader({
       <div className="container-x relative">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white/60"
+          className="flex flex-wrap items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white/60"
         >
           <Link href="/" className="hover:text-amber transition-colors">
             Home
           </Link>
+          {parents.map((p) => (
+            <Fragment key={p.path}>
+              <ChevronRight size={12} />
+              <Link href={p.path} className="hover:text-amber transition-colors">
+                {p.name}
+              </Link>
+            </Fragment>
+          ))}
           <ChevronRight size={12} />
           <span className="text-white/70">{crumb}</span>
         </nav>

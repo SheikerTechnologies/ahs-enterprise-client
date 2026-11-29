@@ -16,7 +16,9 @@ import {
   getSettings,
   getSupplyCategories,
 } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { ORGANIZATION_ID, pageMetadata } from "@/lib/seo";
+import { jsonLd } from "@/lib/jsonLd";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
@@ -43,8 +45,28 @@ export default async function ServicesPage() {
     ...settings.faqs.filter((f) => !SERVICE_FAQ.test(f.q)),
   ].slice(0, 5);
 
+  const servicesLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Services of AHS Enterprise",
+    url: `${SITE_URL}/services`,
+    itemListElement: services.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: s.title,
+        description: s.description || s.short,
+        serviceType: s.title,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: { "@type": "Country", name: "Bangladesh" },
+      },
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(servicesLd) }} />
       <Navbar />
       <main id="main" className="bg-paper">
         <PageHeader

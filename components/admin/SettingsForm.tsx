@@ -121,6 +121,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
   const [bankNote, setBankNote] = useState(initial.bankSolvency.note);
   const [partners, setPartners] = useState(join(initial.bankingPartners));
   const [groups, setGroups] = useState(join(initial.defenseSupplyGroups));
+  const [socialLinks, setSocialLinks] = useState(join(initial.socialLinks ?? []));
   const [faqs, setFaqs] = useState<Row[]>(initial.faqs.map((f) => ({ ...f })));
   const [timeline, setTimeline] = useState<Row[]>(
     initial.timeline.map((t) => ({ year: t.year, items: join(t.items) }))
@@ -163,6 +164,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
           bankSolvency: { banks: split(banks), note: bankNote },
           bankingPartners: split(partners),
           defenseSupplyGroups: split(groups),
+          socialLinks: split(socialLinks),
           faqs,
           timeline: timeline.map((t) => ({ year: t.year, items: split(t.items) })),
           whyChooseUs,
@@ -195,6 +197,20 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
           <Text name="c-prop" text="Proprietor name" value={company.proprietor} onChange={(v) => setC("proprietor", v)} />
           <Text name="c-proptitle" text="Proprietor title" value={company.proprietorTitle} onChange={(v) => setC("proprietorTitle", v)} />
         </div>
+      </Card>
+
+      <Card
+        title="Social media links"
+        hint="The company's own pages, e.g. Facebook, LinkedIn or YouTube. Google uses them to connect those profiles to this website. Leave empty until the pages exist."
+      >
+        <Lines
+          name="social-links"
+          text="Profile links"
+          rows={4}
+          value={socialLinks}
+          onChange={setSocialLinks}
+          hint="One full link per line, starting with https:// (for example https://www.facebook.com/yourpage)."
+        />
       </Card>
 
       <Card

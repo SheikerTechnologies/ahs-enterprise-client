@@ -17,7 +17,15 @@ export function breadcrumbJsonLd(items: Crumb[]) {
 }
 
 export const SITE_NAME = "AHS Enterprise";
-export const DEFAULT_OG_IMAGE = { url: "/images/gallery/tower-1.jpg", width: 1200, height: 630 };
+/** JSON-LD @id of the company entity defined in the root layout. */
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+/** 1200×630 share image (public/images/og-default.jpg), used when a page has no photo of its own. */
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/og-default.jpg",
+  width: 1200,
+  height: 630,
+  alt: "AHS Enterprise — 1st Class Contractor, Bangladesh",
+};
 
 /**
  * Metadata for a public page. Next.js replaces (does not merge) a parent's `openGraph`,

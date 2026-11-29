@@ -6,6 +6,7 @@ import type { CompanyInfo, Office } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { jsonLd } from "@/lib/jsonLd";
+import { DEFAULT_OG_IMAGE, ORGANIZATION_ID } from "@/lib/seo";
 
 const DESCRIPTION =
   "M/S A H S Enterprise — 1st Class Contractor, Importer, Exporter, Supplier & Indenting. Civil works, marine & submarine spares, riverbank protection, dredging, electrical installation and renewable power across Bangladesh since 2021.";
@@ -38,13 +39,13 @@ export const metadata: Metadata = {
     siteName: "AHS Enterprise",
     title: "AHS Enterprise | We Build Tomorrow",
     description: DESCRIPTION,
-    images: [{ url: "/images/gallery/tower-1.jpg", width: 1200, height: 630 }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "AHS Enterprise | We Build Tomorrow",
     description: DESCRIPTION,
-    images: ["/images/gallery/tower-1.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -52,7 +53,7 @@ export const viewport: Viewport = {
   themeColor: "#232321",
 };
 
-const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[]) => {
+const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[], socialLinks: string[]) => {
   const allOffices = offices?.length
     ? offices
     : [{ label: "Head Office", address: companyInfo.address }];
@@ -60,7 +61,9 @@ const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[]) => {
   const otherOffices = allOffices.slice(1);
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    // GeneralContractor is a LocalBusiness subtype; the @id lets other pages point to this entity.
+    "@type": "GeneralContractor",
+    "@id": ORGANIZATION_ID,
     name: "AHS Enterprise",
     legalName: "M/S A H S Enterprise",
     alternateName: ["M/S A H S Enterprise", "AHS Enterprise Bangladesh"],
@@ -71,6 +74,7 @@ const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[]) => {
     telephone: companyInfo.phones[0],
     email: companyInfo.email,
     foundingDate: "2021",
+    areaServed: { "@type": "Country", name: "Bangladesh" },
     address: {
       "@type": "PostalAddress",
       streetAddress: primary.address,
@@ -93,7 +97,13 @@ const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[]) => {
           })),
         }
       : {}),
-    sameAs: ["https://ahspdl.com", "https://sunsolaris.ltd"],
+    // Sister concerns of the AHS Group (separate companies, so not `sameAs`).
+    subOrganization: [
+      { "@type": "Organization", name: "AHS Properties & Development Ltd.", url: "https://ahspdl.com" },
+      { "@type": "Organization", name: "Sun Solaris Limited", url: "https://sunsolaris.ltd" },
+    ],
+    // The company's own social profiles, edited in Admin → Settings.
+    ...(socialLinks.length ? { sameAs: socialLinks } : {}),
   };
 };
 
@@ -104,7 +114,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { company, offices } = await getSettings();
+  const { company, offices, socialLinks } = await getSettings();
   return (
     <html lang="en">
       <body className="bg-paper text-ink antialiased">
@@ -113,7 +123,7 @@ export default async function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(buildJsonLd(company, offices)) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(buildJsonLd(company, offices, socialLinks ?? [])) }}
         />
         <MotionProvider>{children}</MotionProvider>
         <WhatsAppButton phone={company.phones[0]} />

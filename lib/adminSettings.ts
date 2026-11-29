@@ -101,6 +101,16 @@ export function parseSettings(body: Record<string, unknown>): Result {
 
   const bs = obj(body.bankSolvency);
 
+  const socialLinks = lines(body.socialLinks, 300, 10);
+  const badLink = socialLinks.find((u) => {
+    try {
+      return new URL(u).protocol !== "https:";
+    } catch {
+      return true;
+    }
+  });
+  if (badLink) return { error: `Social links: "${badLink}" is not a full https:// link.` };
+
   return {
     data: {
       company: {
@@ -130,6 +140,7 @@ export function parseSettings(body: Record<string, unknown>): Result {
       howWeWork,
       credentials,
       proprietorMessage,
+      socialLinks,
     },
   };
 }

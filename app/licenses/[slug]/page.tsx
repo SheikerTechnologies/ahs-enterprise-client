@@ -57,7 +57,7 @@ export default async function LicensePage({ params }: { params: Promise<{ slug: 
     <>
       <Navbar />
       <main id="main" className="bg-paper">
-        <PageHeader crumb="Licenses" path={`/licenses/${slug}`} eyebrow={license.category || "License"} title={license.title} subtitle={license.issuer} />
+        <PageHeader crumb={license.title} parents={[{ name: "Licenses", path: "/licenses" }]} path={`/licenses/${slug}`} eyebrow={license.category || "License"} title={license.title} subtitle={license.issuer} />
 
         <section className="py-14 md:py-20">
           <div className="container-x">

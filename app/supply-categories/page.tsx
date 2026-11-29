@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { getSupplyCategories } from "@/lib/content";
 import { dgdpEnlistment, dgdpGroups, type SupplyCategory } from "@/lib/data";
-import { pageMetadata, SITE_NAME } from "@/lib/seo";
+import { ORGANIZATION_ID, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/jsonLd";
 
@@ -64,7 +64,7 @@ export default async function SupplyCategoriesPage() {
     "@type": "OfferCatalog",
     name: "Import & Supply Categories",
     url: `${SITE_URL}${PATH}`,
-    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    provider: { "@id": ORGANIZATION_ID },
     itemListElement: categories.map((c, i) => ({
       "@type": "OfferCatalog",
       position: i + 1,

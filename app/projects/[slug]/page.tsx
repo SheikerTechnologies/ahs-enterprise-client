@@ -1,5 +1,5 @@
 import { getProject, getProjects } from "@/lib/content";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, SITE_NAME } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StatusStamp } from "@/components/StatusStamp";
@@ -35,14 +35,16 @@ export async function generateMetadata({
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
-      title,
+      locale: "en_US",
+      siteName: SITE_NAME,
+      title: `${title} | ${SITE_NAME}`,
       description: project.summary,
       url: `/projects/${project.slug}`,
       images: [{ url: project.image, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${title} | ${SITE_NAME}`,
       description: project.summary,
       images: [project.image],
     },
