@@ -1,4 +1,5 @@
 import type { SiteSettings } from "./data";
+import { isAllowedImageSrc, IMAGE_RULE } from "./imageUrl";
 
 const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
 const arr = (v: unknown) => (Array.isArray(v) ? v : []);
@@ -85,8 +86,8 @@ export function parseSettings(body: Record<string, unknown>): Result {
 
   const pm = obj(body.proprietorMessage);
   const pmPhoto = str(pm.photo, 500);
-  if (pmPhoto && !pmPhoto.startsWith("/") && !pmPhoto.startsWith("https://")) {
-    return { error: "Proprietor message: the photo must start with / or https://." };
+  if (pmPhoto && !isAllowedImageSrc(pmPhoto)) {
+    return { error: `Proprietor message: the photo ${IMAGE_RULE}.` };
   }
   const proprietorMessage = {
     heading: str(pm.heading, 160),

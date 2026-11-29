@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="main" className="relative bg-ink overflow-hidden">
+      <main id="main" className="roof-bottom relative overflow-hidden bg-ink">
         <div className="absolute inset-0 blueprint-grid" />
         <div className="container-x relative flex min-h-[70vh] flex-col items-start justify-center py-28 text-white">
           <p className="font-mono text-xs uppercase tracking-widest text-amber">
@@ -25,7 +25,7 @@ export default function NotFound() {
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-sm bg-amber px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-widest text-ink hover:bg-white transition-colors"
+              className="btn-amber inline-flex items-center gap-2 rounded-sm px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-widest transition-colors"
             >
               <ArrowLeft size={15} />
               Back to Home

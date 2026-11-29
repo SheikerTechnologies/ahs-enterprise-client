@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { isAllowedImageSrc, IMAGE_RULE } from "./imageUrl";
 
 export type ProjectInput = {
   slug: string;
@@ -49,31 +50,25 @@ export function parseProject(body: Record<string, unknown>): { data?: ProjectInp
   if (!scope) return { error: "Scope is required." };
   if (!status) return { error: "Choose a status." };
   if (!image) return { error: "Main image path is required (e.g. /images/gallery/example.jpg)." };
-  if (!image.startsWith("/") && !/^https?:\/\//.test(image)) return { error: "Image must start with / or https://" };
+  if (!isAllowedImageSrc(image)) return { error: `Main image ${IMAGE_RULE}.` };
 
   const slug = slugify(str(body.slug, 100) || title);
-  if (!slug) return { error: "Could not create a URL slug from the title." };
+  if (!slug) return { error: "Could not create a URL slug from the title. Type a URL slug in English letters (e.g. riverbank-protection-aricha)." };
 
   const gallery = (Array.isArray(body.gallery) ? body.gallery : [])
     .map((g) => str(g, 300))
     .filter(Boolean)
     .slice(0, 20);
+  const badPhoto = gallery.find((g) => !isAllowedImageSrc(g));
+  if (badPhoto) return { error: `Gallery image "${badPhoto.slice(0, 60)}" ${IMAGE_RULE}.` };
   if (!gallery.length) gallery.push(image);
 
-  let details = (Array.isArray(body.details) ? body.details : [])
+  // Only custom rows are stored. When empty, the public page builds them from the fields
+  // above (lib/projectDetails.ts), so they never go stale after an edit.
+  const details = (Array.isArray(body.details) ? body.details : [])
     .map((d) => ({ label: str((d as Record<string, unknown>)?.label, 60), value: str((d as Record<string, unknown>)?.value, 200) }))
     .filter((d) => d.label && d.value)
     .slice(0, 20);
-  if (!details.length) {
-    details = [
-      { label: "Client", value: client },
-      { label: "Location", value: location },
-      { label: "Year", value: year },
-      { label: "Duration", value: duration },
-      { label: "Scope", value: scope },
-      { label: "Status", value: status === "COMPLETED" ? "Completed" : "Ongoing" },
-    ];
-  }
 
   let geo: ProjectInput["geo"];
   const g = body.geo as Record<string, unknown> | undefined;

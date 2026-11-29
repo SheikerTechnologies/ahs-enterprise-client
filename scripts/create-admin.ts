@@ -45,8 +45,10 @@ async function main() {
     existing.passwordHash = passwordHash;
     existing.name = name;
     existing.active = true;
+    // sign out every existing session of this user
+    existing.tokenVersion = (existing.tokenVersion ?? 0) + 1;
     await existing.save();
-    console.log(`Updated existing admin: ${email} (password reset).`);
+    console.log(`Updated existing admin: ${email} (password reset, old sessions signed out).`);
   } else {
     await AdminUserModel.create({ email, name, passwordHash, role: "admin" });
     console.log(`Created admin: ${email}`);

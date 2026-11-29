@@ -2,18 +2,13 @@ import { NextResponse, after } from "next/server";
 import { connectDB, isDbConfigured } from "@/lib/mongodb";
 import { ContactMessageModel } from "@/lib/models/ContactMessage";
 import { sendEnquiryNotification } from "@/lib/email";
+import { clientIp, overLimit } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
-// Basic in-memory rate limit (per server instance): 5 messages / 10 min / IP
-const hits = new Map<string, number[]>();
-function limited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 5;
-}
+// Shared rate limit (stored in MongoDB): 5 messages / 10 min / IP
+const MAX_PER_IP = 5;
+const WINDOW = 10 * 60 * 1000;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -40,14 +35,15 @@ export async function POST(req: Request) {
   if (message.length < 10 || message.length > 4000) return NextResponse.json({ error: "Please describe your enquiry (10–4000 characters)." }, { status: 400 });
   if (organisation.length > 160) return NextResponse.json({ error: "Organisation name is too long." }, { status: 400 });
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (limited(ip)) return NextResponse.json({ error: "Too many messages. Please try again later." }, { status: 429 });
-
   if (!isDbConfigured()) {
     return NextResponse.json({ error: "Enquiries are temporarily unavailable. Please call or WhatsApp us." }, { status: 503 });
   }
 
+  const ip = clientIp(req);
   try {
+    if (await overLimit(`contact:${ip}`, MAX_PER_IP, WINDOW)) {
+      return NextResponse.json({ error: "Too many messages. Please try again later." }, { status: 429 });
+    }
     await connectDB();
     await ContactMessageModel.create({ name, organisation, email, message, ip });
 

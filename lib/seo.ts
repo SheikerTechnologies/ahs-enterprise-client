@@ -15,3 +15,30 @@ export function breadcrumbJsonLd(items: Crumb[]) {
     })),
   };
 }
+
+export const SITE_NAME = "AHS Enterprise";
+export const DEFAULT_OG_IMAGE = { url: "/images/gallery/tower-1.jpg", width: 1200, height: 630 };
+
+/**
+ * Metadata for a public page. Next.js replaces (does not merge) a parent's `openGraph`,
+ * so every page sets the full object with its own url and title.
+ * `title` is the page name only; the root layout's template adds " | AHS Enterprise".
+ */
+export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }) {
+  const fullTitle = `${title} | ${SITE_NAME}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website" as const,
+      locale: "en_US",
+      siteName: SITE_NAME,
+      url: path,
+      title: fullTitle,
+      description,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: { card: "summary_large_image" as const, title: fullTitle, description, images: [DEFAULT_OG_IMAGE.url] },
+  };
+}

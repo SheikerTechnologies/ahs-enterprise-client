@@ -5,17 +5,17 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { About } from "@/components/About";
 import { Reveal } from "@/components/Reveal";
-import { companyInfo } from "@/lib/data";
 import { getSettings } from "@/lib/content";
 import { Download, FileText, Building2, Sun, HardHat, ArrowUpRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `About | ${companyInfo.shortName}`,
+export const metadata: Metadata = pageMetadata({
+  title: "About",
   description:
     "Message from the proprietor, our mission, vision and the values behind AHS Enterprise.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 type GroupCompany = {
   name: string;
@@ -137,7 +137,7 @@ export default async function AboutPage() {
             </Reveal>
             <Reveal delay={0.1} className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {whyChooseUs.map((point, i) => (
-                <div key={point.title} className="rounded-sm border border-ink/10 bg-white p-6">
+                <div key={point.title} className="card p-6">
                   <p className="font-mono text-[0.65rem] uppercase tracking-widest text-buoy">
                     0{i + 1}
                   </p>
@@ -154,7 +154,7 @@ export default async function AboutPage() {
         </section>
 
         {/* How we work */}
-        <section className="relative border-t border-ink/10 bg-ink py-20 md:py-24 overflow-hidden">
+        <section className="roof-bottom relative overflow-hidden border-t border-ink/10 bg-ink py-20 pb-24 md:py-24 md:pb-28">
           <div className="absolute inset-0 blueprint-grid" />
           <div className="container-x relative">
             <Reveal className="max-w-2xl">
@@ -214,7 +214,7 @@ export default async function AboutPage() {
                   <>
                     <div className="flex items-start justify-between">
                       {c.logo ? (
-                        <span className="inline-flex h-12 items-center rounded-sm bg-white px-3">
+                        <span className="inline-flex rounded-sm bg-white p-4">
                           <Image
                             src={c.logo}
                             alt={`${c.name} logo`}

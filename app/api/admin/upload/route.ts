@@ -4,9 +4,10 @@ import { cloudinaryConfig, uploadImage } from "@/lib/cloudinary";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/avif", "image/svg+xml"];
+// SVG is not accepted: an SVG file can carry script.
+const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 const MAX_BYTES = 4 * 1024 * 1024;
-const FOLDERS = ["projects", "clients", "people"];
+const FOLDERS = ["projects", "clients", "people", "supply", "licenses"];
 
 export async function POST(req: Request) {
   const { error } = await requireAdmin(req);
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
   const file = form?.get("file");
   const folder = String(form?.get("folder") ?? "projects");
   if (!(file instanceof Blob)) return NextResponse.json({ error: "Choose an image to upload." }, { status: 400 });
-  if (!ALLOWED.includes(file.type)) return NextResponse.json({ error: "Only JPG, PNG, WebP, AVIF or SVG images are allowed." }, { status: 400 });
+  if (!ALLOWED.includes(file.type)) return NextResponse.json({ error: "Only JPG, PNG, WebP or AVIF images are allowed." }, { status: 400 });
   if (file.size > MAX_BYTES) return NextResponse.json({ error: "Image is too large (max 4 MB)." }, { status: 413 });
   if (!FOLDERS.includes(folder)) return NextResponse.json({ error: "Invalid folder." }, { status: 400 });
 

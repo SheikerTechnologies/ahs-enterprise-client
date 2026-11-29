@@ -5,15 +5,15 @@ import { PageHeader } from "@/components/PageHeader";
 import { Clients } from "@/components/Clients";
 import { CertificateWall } from "@/components/CertificateWall";
 import { TrustStrip } from "@/components/TrustStrip";
-import { companyInfo } from "@/lib/data";
 import { getClients, getSettings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Clients & Partners | ${companyInfo.shortName}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Clients & Partners",
   description:
     "Government bodies, defense sectors, port authorities, banking partners and the licenses that back AHS Enterprise.",
-  alternates: { canonical: "/clients" },
-};
+  path: "/clients",
+});
 
 export const revalidate = 300;
 

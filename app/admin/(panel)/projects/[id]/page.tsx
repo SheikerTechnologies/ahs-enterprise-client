@@ -3,10 +3,12 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/mongodb";
 import { ProjectModel } from "@/lib/models/Project";
 import { ProjectForm, type ProjectFormValues } from "@/components/admin/ProjectForm";
+import { requireAdminPage } from "@/lib/adminPage";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditProjectPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const { id } = await params;
   if (!mongoose.isValidObjectId(id)) notFound();
   await connectDB();

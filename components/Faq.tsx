@@ -48,8 +48,8 @@ export function Faq({
 
           <Reveal delay={0.1}>
             <div className="divide-y divide-ink/10 overflow-hidden rounded-sm border border-ink/10 bg-fog">
-              {faqs.map((item) => (
-                <details key={item.q} className="group px-6 py-5 md:px-8">
+              {faqs.map((item, i) => (
+                <details key={`${i}-${item.q}`} className="group px-6 py-5 md:px-8">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-ink md:text-lg">
                     {item.q}
                     <ChevronDown

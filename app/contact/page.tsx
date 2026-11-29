@@ -3,14 +3,15 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { Contact } from "@/components/Contact";
-import { companyInfo } from "@/lib/data";
 import { getSettings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Contact | ${companyInfo.shortName}`,
-  description: "Get in touch with AHS Enterprise for tenders, supply enquiries or project partnerships.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "Get in touch with AHS Enterprise for tenders, supply enquiries or project partnerships.",
+  path: "/contact",
+});
 
 export const revalidate = 300;
 

@@ -22,12 +22,15 @@ export async function uploadImage(file: Blob, folder: string) {
   if (!cfg) throw new Error("Cloudinary is not configured");
 
   const timestamp = Math.floor(Date.now() / 1000);
-  const signed = { folder, timestamp };
+  // Cloudinary itself rejects anything that isn't one of these (the browser-sent MIME type can be faked).
+  const allowed_formats = "jpg,png,webp,avif";
+  const signed = { allowed_formats, folder, timestamp };
   const form = new FormData();
   form.append("file", file);
   form.append("api_key", cfg.key);
   form.append("timestamp", String(timestamp));
   form.append("folder", folder);
+  form.append("allowed_formats", allowed_formats);
   form.append("signature", signParams(signed, cfg.secret));
 
   const res = await fetch(`https://api.cloudinary.com/v1_1/${cfg.cloud}/image/upload`, { method: "POST", body: form });

@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { connectDB } from "@/lib/mongodb";
 import { ServiceModel } from "@/lib/models/Service";
+import { requireAdminPage } from "@/lib/adminPage";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminServices() {
+  await requireAdminPage();
   await connectDB();
   const items = await ServiceModel.find({}).sort({ order: 1 }).lean();
 

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LOGO_SRC } from "@/lib/brand";
+import { LOGO_HEIGHT, LOGO_SRC, LOGO_WIDTH } from "@/lib/brand";
 
 /** Company logo that "builds itself" from the bottom up while a page loads. */
 export function LogoLoader({ label = "Loading", fullscreen = false }: { label?: string; fullscreen?: boolean }) {
@@ -17,9 +17,9 @@ export function LogoLoader({ label = "Loading", fullscreen = false }: { label?: 
         .ahs-logo { position: relative; width: 170px; }
         .ahs-logo-base { filter: grayscale(1); opacity: .16; }
         .ahs-logo-fill { position: absolute; inset: 0; animation: ahsRise 1.9s cubic-bezier(.4,0,.2,1) infinite; }
-        .ahs-scan { position: absolute; left: -6%; right: -6%; height: 2px; background: #e8951e; box-shadow: 0 0 12px 2px rgba(232,149,30,.55); animation: ahsScan 1.9s cubic-bezier(.4,0,.2,1) infinite; }
-        .ahs-bar { width: 140px; height: 2px; overflow: hidden; background: rgba(10,37,64,.12); }
-        .ahs-bar > i { display: block; width: 40%; height: 100%; background: #c1401d; animation: ahsBar 1.3s ease-in-out infinite; }
+        .ahs-scan { position: absolute; left: -6%; right: -6%; height: 2px; background: #F2784A; box-shadow: 0 0 12px 2px rgba(242,120,74,.5); animation: ahsScan 1.9s cubic-bezier(.4,0,.2,1) infinite; }
+        .ahs-bar { width: 140px; height: 2px; overflow: hidden; background: rgba(60,60,58,.12); }
+        .ahs-bar > i { display: block; width: 40%; height: 100%; background: #BA441E; animation: ahsBar 1.3s ease-in-out infinite; }
         .ahs-dots span { animation: ahsDot 1.2s infinite; }
         .ahs-dots span:nth-child(2) { animation-delay: .2s; } .ahs-dots span:nth-child(3) { animation-delay: .4s; }
         @media (prefers-reduced-motion: reduce) {
@@ -29,9 +29,9 @@ export function LogoLoader({ label = "Loading", fullscreen = false }: { label?: 
       `}</style>
 
       <div className="ahs-logo">
-        <Image src={LOGO_SRC} alt="" width={666} height={327} priority className="ahs-logo-base h-auto w-full" />
+        <Image src={LOGO_SRC} alt="" width={LOGO_WIDTH} height={LOGO_HEIGHT} priority className="ahs-logo-base h-auto w-full" />
         <div className="ahs-logo-fill">
-          <Image src={LOGO_SRC} alt="" width={666} height={327} priority className="h-auto w-full" />
+          <Image src={LOGO_SRC} alt="" width={LOGO_WIDTH} height={LOGO_HEIGHT} priority className="h-auto w-full" />
         </div>
         <span className="ahs-scan" aria-hidden="true" />
       </div>

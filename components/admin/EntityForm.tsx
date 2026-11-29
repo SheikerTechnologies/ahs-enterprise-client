@@ -2,12 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ImageField } from "./ImageUploader";
+import { GalleryField, ImageField } from "./ImageUploader";
 
 export type Field = {
   name: string;
   label: string;
-  type?: "text" | "textarea" | "number" | "image";
+  /** "gallery" = several images, kept in the form as one link per line */
+  type?: "text" | "textarea" | "number" | "image" | "gallery";
   folder?: string;
   required?: boolean;
   placeholder?: string;
@@ -77,6 +78,15 @@ export function EntityForm({
         {fields.map((f) =>
           f.type === "image" ? (
             <ImageField key={f.name} id={f.name} text={f.label} hint={f.hint} folder={f.folder} value={values[f.name]} onChange={(v) => setValues({ ...values, [f.name]: v })} />
+          ) : f.type === "gallery" ? (
+            <GalleryField
+              key={f.name}
+              text={`${f.label}${f.required ? " *" : ""}`}
+              hint={f.hint}
+              folder={f.folder}
+              value={values[f.name].split("\n").filter(Boolean)}
+              onChange={(v) => setValues({ ...values, [f.name]: v.join("\n") })}
+            />
           ) : (
           <div key={f.name}>
             <label htmlFor={f.name} className={label}>

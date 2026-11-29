@@ -4,15 +4,15 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { Services } from "@/components/Services";
 import { Capability } from "@/components/Capability";
-import { companyInfo } from "@/lib/data";
 import { getServices, getSettings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Services | ${companyInfo.shortName}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Services",
   description:
     "Construction, marine engineering, defense supply, dredging, riverbank protection and more — the full range of services offered by AHS Enterprise.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 export const revalidate = 300;
 

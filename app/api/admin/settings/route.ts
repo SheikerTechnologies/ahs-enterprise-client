@@ -8,7 +8,7 @@ import { parseSettings } from "@/lib/adminSettings";
 export const dynamic = "force-dynamic";
 
 export async function PUT(req: Request) {
-  const { error } = await requireAdmin(req);
+  const { error } = await requireAdmin(req, { role: "admin" });
   if (error) return error;
 
   const body = await req.json().catch(() => null);

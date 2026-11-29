@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { connectDB } from "@/lib/mongodb";
 import { ProjectModel } from "@/lib/models/Project";
+import { requireAdminPage } from "@/lib/adminPage";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminProjects() {
+  await requireAdminPage();
   await connectDB();
   const projects = await ProjectModel.find({}, { code: 1, title: 1, client: 1, year: 1, status: 1, published: 1 })
     .sort({ order: 1, code: 1 })

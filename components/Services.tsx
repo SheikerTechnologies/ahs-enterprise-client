@@ -10,10 +10,12 @@ import {
   Globe,
   Zap,
   ShieldCheck,
+  ArrowUpRight,
 } from "lucide-react";
 import { Reveal, RevealStagger, staggerItem } from "./Reveal";
 import type { Service } from "@/lib/data";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const icons = [HardHat, Anchor, Waves, ShipWheel, Wrench, Sun, Globe, Zap];
 
@@ -84,7 +86,7 @@ export function Services({
               </p>
               <p className="mt-1 text-sm text-white/55">
                 Registered with the Directorate General of Defence Purchase
-                as a local-currency supplier across these categories.
+                as a supplier in local and foreign currency across these categories.
               </p>
             </div>
           </div>
@@ -98,6 +100,13 @@ export function Services({
               </span>
             ))}
           </div>
+          <Link
+            href="/supply-categories"
+            className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-amber hover:text-white transition-colors"
+          >
+            View all supply categories
+            <ArrowUpRight size={14} />
+          </Link>
         </Reveal>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connectDB } from "@/lib/mongodb";
 import { ContactMessageModel } from "@/lib/models/ContactMessage";
+import { requireAdminPage } from "@/lib/adminPage";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,7 @@ const fmt = (d: Date | string) =>
   new Date(d).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", dateStyle: "medium", timeStyle: "short" });
 
 export default async function AdminMessages({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  await requireAdminPage();
   const { status } = await searchParams;
   const valid = tabs.some((t) => t.key === status) && status ? status : "";
   await connectDB();

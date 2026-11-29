@@ -9,15 +9,16 @@
     "lint": "eslint",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
     "create-admin": "tsx --env-file=.env.local scripts/create-admin.ts",
-    "sync-clients": "tsx --env-file=.env.local scripts/sync-client-extras.ts"
+    "sync-clients": "tsx --env-file=.env.local scripts/sync-client-extras.ts",
+    "import-licenses": "tsx --env-file=.env.local scripts/import-licenses.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "framer-motion": "^13.1.0",
     "jose": "^6.2.17",
     "lucide-react": "^1.33.0",
-    "mongoose": "^9.11.2",
-    "next": "16.3.1",
+    "mongoose": "^9.13.1",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -27,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.1",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

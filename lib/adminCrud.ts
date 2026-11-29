@@ -78,7 +78,7 @@ export function crudHandlers<T extends { order?: number }>(cfg: Config<T>) {
   }
 
   async function remove(req: Request, { params }: Ctx) {
-    const { error } = await requireAdmin(req);
+    const { error } = await requireAdmin(req, { role: "admin" });
     if (error) return error;
     const { id } = await params;
     if (!mongoose.isValidObjectId(id)) return NextResponse.json({ error: "Invalid id." }, { status: 400 });

@@ -43,7 +43,7 @@ export async function PUT(req: Request, { params }: Ctx) {
 }
 
 export async function DELETE(req: Request, { params }: Ctx) {
-  const { error } = await requireAdmin(req);
+  const { error } = await requireAdmin(req, { role: "admin" });
   if (error) return error;
   const { id } = await params;
   if (!mongoose.isValidObjectId(id)) return NextResponse.json({ error: "Invalid id." }, { status: 400 });

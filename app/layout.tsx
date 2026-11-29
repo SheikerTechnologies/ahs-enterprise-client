@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MotionProvider } from "@/components/MotionProvider";
 import { getSettings } from "@/lib/content";
 import type { CompanyInfo, Office } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+import { jsonLd } from "@/lib/jsonLd";
 
 const DESCRIPTION =
   "M/S A H S Enterprise — 1st Class Contractor, Importer, Exporter, Supplier & Indenting. Civil works, marine & submarine spares, riverbank protection, dredging, electrical installation and renewable power across Bangladesh since 2021.";
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
+    // no `url` here: it would be inherited by every page that doesn't set its own
     siteName: "AHS Enterprise",
     title: "AHS Enterprise | We Build Tomorrow",
     description: DESCRIPTION,
@@ -45,6 +46,10 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ["/images/gallery/tower-1.jpg"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#232321",
 };
 
 const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[]) => {
@@ -108,7 +113,7 @@ export default async function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(company, offices)) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(buildJsonLd(company, offices)) }}
         />
         <MotionProvider>{children}</MotionProvider>
         <WhatsAppButton phone={company.phones[0]} />

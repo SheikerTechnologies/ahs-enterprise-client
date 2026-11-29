@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
+import { LinkPendingLoader } from "./LinkPendingLoader";
 import { ArrowUpRight, Maximize2, MapPin, Minus, Plus, X } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { bdDivisions } from "@/lib/bangladeshDivisions";
@@ -32,7 +33,11 @@ type Cluster = {
 const DETAIL_ZOOM = 3; // from here on every project gets its own marker
 const LABEL_ZOOM = 1.6; // from here on place names appear
 
-const fills = ["#2c5c86", "#3a7ca5", "#1f4d78", "#4a6fa5", "#2a6f97", "#35608d", "#3c7a89", "#27547e"];
+/** Eight warm charcoal shades, alternating so neighbouring divisions differ. */
+const fills = ["#3C3C3A", "#4A4A46", "#414140", "#55554F", "#464643", "#4F4F4B", "#3F3F3D", "#52524D"];
+const ORANGE = "#F2784A";
+const ORANGE_DEEP = "#BA441E";
+const HALO = "rgba(35,35,33,.85)";
 
 export function BangladeshMap({ projects }: { projects: Project[] }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -113,6 +118,8 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
 
   // ---- place labels: greedy placement so names never overlap ------------------
 
+  // labels are re-placed in 0.05 zoom steps, not on every animation frame
+  const zoomStep = Math.round(k * 20);
   const labels = useMemo(() => {
     const out = new Map<string, { x: number; y: number; anchor: "start" | "end" }>();
     if (k < LABEL_ZOOM) return out;
@@ -144,7 +151,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clusters, Math.round(k * 20), boxW]);
+  }, [clusters, zoomStep, boxW]);
 
   // ---- interaction ----------------------------------------------------------
 
@@ -261,7 +268,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
     animateTo(centerOn(c.x, c.y, Math.max(DETAIL_ZOOM + 0.4, zoomOf(viewRef.current))));
   };
 
-  const onKey = (fn: () => void) => (e: ReactKeyboardEvent) => {
+  const onKey = (e: ReactKeyboardEvent, fn: () => void) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       fn();
@@ -318,9 +325,9 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                   d={dv.d}
                   fill={fills[i % fills.length]}
                   fillOpacity={dim ? 0.45 : 1}
-                  stroke={isActive ? "#e8951e" : "#9fc3e0"}
+                  stroke={isActive ? ORANGE : "#F3F1EC"}
                   strokeWidth={isActive ? u(2) : u(0.9)}
-                  strokeOpacity={isActive ? 1 : 0.55}
+                  strokeOpacity={isActive ? 1 : 0.35}
                   strokeLinejoin="round"
                   role="button"
                   tabIndex={0}
@@ -328,14 +335,14 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                   aria-label={`${dv.name} division: ${count} project${count === 1 ? "" : "s"}`}
                   className="cursor-pointer outline-none transition-[filter,fill-opacity] duration-200 hover:brightness-125 focus-visible:brightness-150"
                   onClick={() => selectDivision(dv.id)}
-                  onKeyDown={onKey(() => selectDivision(dv.id))}
+                  onKeyDown={(e) => onKey(e, () => selectDivision(dv.id))}
                 />
               );
             })}
 
             {/* country outline */}
             {bangladeshOutlinePaths.map((d, i) => (
-              <path key={i} d={d} fill="none" stroke="#e8951e" strokeOpacity={0.85} strokeWidth={u(1.4)} strokeLinejoin="round" pointerEvents="none" />
+              <path key={i} d={d} fill="none" stroke={ORANGE} strokeOpacity={0.85} strokeWidth={u(1.4)} strokeLinejoin="round" pointerEvents="none" />
             ))}
 
             {/* division names */}
@@ -352,7 +359,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                   fill="#fff"
                   fillOpacity={0.88 * labelOpacity}
                   className="pointer-events-none select-none font-mono uppercase"
-                  style={{ paintOrder: "stroke", stroke: "rgba(10,37,64,.55)", strokeWidth: u(2.5) }}
+                  style={{ paintOrder: "stroke", stroke: "rgba(35,35,33,.65)", strokeWidth: u(2.5) }}
                 >
                   {dv.name}
                 </text>
@@ -373,7 +380,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                     aria-pressed={isActive}
                     aria-label={`${c.place}: ${n} project${n > 1 ? "s" : ""}`}
                     onClick={() => selectCluster(c)}
-                    onKeyDown={onKey(() => selectCluster(c))}
+                    onKeyDown={(e) => onKey(e, () => selectCluster(c))}
                     className="cursor-pointer outline-none [&:focus-visible>circle:nth-of-type(2)]:stroke-white"
                   >
                     <circle cx={c.x} cy={c.y} r={u(16)} fill="transparent" />
@@ -399,7 +406,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                         fontSize={u(11)}
                         fill="#fff"
                         className="pointer-events-none select-none"
-                        style={{ paintOrder: "stroke", stroke: "rgba(10,37,64,.85)", strokeWidth: u(3), strokeLinejoin: "round" }}
+                        style={{ paintOrder: "stroke", stroke: HALO, strokeWidth: u(3), strokeLinejoin: "round" }}
                       >
                         {c.place}
                       </text>
@@ -429,7 +436,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                         aria-pressed={sel}
                         aria-label={`${p.code}: ${p.title}, ${p.location}`}
                         onClick={() => selectCluster(c, slug)}
-                        onKeyDown={onKey(() => selectCluster(c, slug))}
+                        onKeyDown={(e) => onKey(e, () => selectCluster(c, slug))}
                         className="cursor-pointer outline-none [&:focus-visible>circle:nth-of-type(2)]:stroke-white"
                       >
                         <title>{`${p.code} · ${p.title}`}</title>
@@ -439,11 +446,11 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                           cx={mx}
                           cy={my}
                           r={u(sel ? 11 : 9.5)}
-                          fill={sel ? "#ffffff" : done ? "#c1401d" : "#e8951e"}
-                          stroke={sel ? "#e8951e" : "#0a2540"}
-                          strokeWidth={u(sel ? 2.4 : 1.6)}
+                          fill={sel ? "#ffffff" : done ? ORANGE_DEEP : ORANGE}
+                          stroke={sel ? ORANGE : done ? "#fff" : "#232321"}
+                          strokeWidth={u(sel ? 2.4 : done ? 1.5 : 1.6)}
                         />
-                        <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize={u(9)} fill={sel ? "#0a2540" : "#fff"} className="pointer-events-none select-none font-mono font-bold">
+                        <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize={u(9)} fill={sel ? "#232321" : done ? "#fff" : "#232321"} className="pointer-events-none select-none font-mono font-bold">
                           {p.code.replace(/\D/g, "").replace(/^0+(?=\d)/, "") || "·"}
                         </text>
                       </g>
@@ -458,7 +465,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                       fontSize={u(12)}
                       fill="#fff"
                       className="pointer-events-none select-none"
-                      style={{ paintOrder: "stroke", stroke: "rgba(10,37,64,.9)", strokeWidth: u(3.4), strokeLinejoin: "round" }}
+                      style={{ paintOrder: "stroke", stroke: "rgba(35,35,33,.9)", strokeWidth: u(3.4), strokeLinejoin: "round" }}
                     >
                       {c.place}
                     </text>
@@ -487,18 +494,18 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-x border-b border-white/10 bg-ink px-4 py-3">
-          <p className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-white/50">
+          <p className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-white/60">
             <MapPin size={12} className="text-amber" />
             {projects.length} projects · {clusters.length} locations
           </p>
           {detailed && (
-            <p className="flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-widest text-white/50">
+            <p className="flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-widest text-white/60">
               <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-buoy" /> Completed</span>
               <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-amber" /> Ongoing</span>
             </p>
           )}
         </div>
-        <p className="mt-3 text-xs text-white/40">
+        <p className="mt-3 text-xs text-white/55">
           Tap a division or a pin · drag to move · pinch or use + / − to zoom (Ctrl + scroll on a computer)
         </p>
       </div>
@@ -508,7 +515,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
         {!activeDv && !activeCluster ? (
           <div>
             <p className="font-mono text-[0.65rem] uppercase tracking-widest text-amber">Work by division</p>
-            <p className="mt-2 text-sm text-white/55">Select a division to zoom in and see who we work with there.</p>
+            <p className="mt-2 text-sm text-white/65">Select a division to zoom in and see who we work with there.</p>
             <ul className="mt-5 divide-y divide-white/10">
               {bdDivisions.map((dv) => {
                 const ps = divisionStats.get(dv.id)!.slugs;
@@ -522,7 +529,7 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                     >
                       <span className="w-28 shrink-0">
                         <span className="block font-display text-base font-bold uppercase tracking-tight text-white group-hover:text-amber transition-colors">{dv.name}</span>
-                        <span className="block text-xs text-white/40">{dv.bn}</span>
+                        <span className="block text-xs text-white/55">{dv.bn}</span>
                       </span>
                       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
                         <span className="block h-full rounded-full bg-buoy" style={{ width: `${(ps.length / total) * 100}%` }} />
@@ -542,13 +549,13 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                   {activeCluster ? `${activeCluster.place} · ` : ""}
                   {activeDv?.name} division
                 </p>
-                <p className="mt-1 text-sm text-white/55">
+                <p className="mt-1 text-sm text-white/65">
                   {panelProjects.length} project{panelProjects.length > 1 ? "s" : ""}
                   {activeDv ? ` · ${activeDv.bn}` : ""}
                 </p>
-                <p className="mt-1 text-xs text-white/40">{clientsOf(panelProjects).slice(0, 4).join(" · ")}</p>
+                <p className="mt-1 text-xs text-white/55">{clientsOf(panelProjects).slice(0, 4).join(" · ")}</p>
               </div>
-              <button type="button" onClick={reset} aria-label="Back to all divisions" className="shrink-0 p-1 text-white/40 hover:text-white transition-colors">
+              <button type="button" onClick={reset} aria-label="Back to all divisions" className="shrink-0 p-1 text-white/55 hover:text-white transition-colors">
                 <X size={16} />
               </button>
             </div>
@@ -566,12 +573,13 @@ export function BangladeshMap({ projects }: { projects: Project[] }) {
                   href={`/projects/${p.slug}`}
                   className={`group flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0 ${p.slug === activeSlug ? "bg-white/5 -mx-3 px-3 rounded-sm" : ""}`}
                 >
+                  <LinkPendingLoader />
                   <div>
-                    <p className="font-mono text-[0.65rem] uppercase tracking-widest text-white/40">
+                    <p className="font-mono text-[0.65rem] uppercase tracking-widest text-white/55">
                       {p.code} · {p.location}
                     </p>
                     <p className="font-display mt-1 text-base font-bold uppercase tracking-tight text-white group-hover:text-amber transition-colors">{p.title}</p>
-                    <p className="mt-1 text-xs text-white/50">
+                    <p className="mt-1 text-xs text-white/60">
                       {p.client} · {p.year} · {p.status === "COMPLETED" ? "Completed" : "Ongoing"}
                     </p>
                   </div>

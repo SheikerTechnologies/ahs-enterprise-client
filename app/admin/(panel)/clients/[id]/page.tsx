@@ -4,10 +4,12 @@ import { connectDB } from "@/lib/mongodb";
 import { ClientModel } from "@/lib/models/Client";
 import { EntityForm } from "@/components/admin/EntityForm";
 import { clientFields } from "@/lib/adminFields";
+import { requireAdminPage } from "@/lib/adminPage";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditClientPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const { id } = await params;
   if (!mongoose.isValidObjectId(id)) notFound();
   await connectDB();

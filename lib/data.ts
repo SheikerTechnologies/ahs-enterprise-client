@@ -727,16 +727,295 @@ export const services: Service[] = [
 ];
 
 export const defenseSupplyGroups = [
-  "Motor Transport & Spares",
-  "Signal, Electrical & Electronic Equipment",
-  "Medical & Electromedical Equipment",
-  "Clothing, Barrack & Camp Equipment",
-  "Stationery & Tent Equipment",
+  "Motor Transport, Spares & Batteries",
+  "Signal, Electronic & Electrical Equipment",
+  "Medicine & Electromedical Equipment",
+  "Clothing, Barrack, Tentage & Camp Equipment",
+  "Workshop & Test Equipment",
   "Food, Forage & Hygiene Stores",
-  "AC Machines, Trucks & Ground Equipment",
-  "Batteries, Office & Photographic Equipment",
+  "Machines, Tools & Ground Equipment",
+  "Stationery, Office & Photographic Equipment",
   "Construction Equipment, Materials & Hardware",
-  "Fitness Equipment, Chemicals & Packing Materials",
+  "Paints, Chemicals & Packing Materials",
+];
+
+/** DGDP enlistment letter (shown on the supply categories page as a credential). */
+export const dgdpEnlistment = {
+  authority: "Directorate General Defence Purchase (DGDP), Ministry of Defence",
+  reference: "06.06.0000.207.07.6378.23",
+  date: "14 November 2023",
+  currency: "Local and Foreign Currency",
+};
+
+export type SupplyCategory = {
+  /** DGDP group number from the enlistment letter; empty for non-DGDP categories */
+  group?: number | null;
+  title: string;
+  description: string;
+  /** example items, one per line in the admin form */
+  items: string[];
+  image?: string;
+  /** e.g. "Photo: Name / Wikimedia Commons (CC BY-SA 4.0)" — required by most free licenses */
+  imageCredit?: string;
+  /** link to the image's source page (license details) */
+  imageSource?: string;
+  updatedAt?: string;
+};
+
+/** Group titles exactly as in the DGDP enlistment letter; the public page groups categories under these. */
+export const dgdpGroups: Record<number, string> = {
+  1: "Motor Transport, Motor Transport Spares & Batteries",
+  2: "Signal, Electronic, Electrical Equipment & Their Spares",
+  3: "Medicine, Electromedical Equipment & Other Related Stores",
+  5: "Clothing, Barrack, Tentage, Camp Equipment, Hospital & Other Related General Stores",
+  6: "Workshop & Test Equipment",
+  7: "Food & Forage, ASC Stores including Hygiene & Chemicals",
+  8: "All Machines, Tools & Ground Equipment",
+  9: "Stationery, Office Stores & Photographic Equipment",
+  11: "Construction Equipment, Material, Hardware & General Engineering Stores",
+  12: "Paints, Chemicals & Packing Materials",
+};
+
+/** Titles seeded by the first version (one card per DGDP group); `npm run seed -- --replace-old` removes them. */
+export const oldSupplyCategoryTitles = [
+  "Motor Transport, Motor Transport Spares & Batteries",
+  "Signal, Electronic & Electrical Equipment and Their Spares",
+  "Medicine, Electromedical Equipment & Related Stores",
+  "Clothing, Barrack, Tentage, Camp Equipment & Hospital Stores",
+  "Workshop & Test Equipment",
+  "Food & Forage, ASC Stores, Hygiene & Chemicals",
+  "All Machines, Tools & Ground Equipment",
+  "Stationery, Office Stores & Photographic Equipment",
+  "Construction Equipment, Material, Hardware & General Engineering Stores",
+  "Paints, Chemicals & Packing Materials",
+];
+
+export const supplyCategories: SupplyCategory[] = [
+  {
+    group: 1,
+    title: "Motor Transport Vehicles",
+    description: "Military and commercial trucks, utility vehicles and special-purpose transport.",
+    items: ["Cargo trucks", "Utility & pickup vehicles", "Special-purpose vehicles", "Trailers"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/A_Croatian_military_transport_truck_begins_convoy_operations_during_Bull_Run_5_5%2C_%284471203%29.jpg/960px-A_Croatian_military_transport_truck_begins_convoy_operations_during_Bull_Run_5_5%2C_%284471203%29.jpg",
+    imageCredit: "Photo: U.S. Army / Wikimedia Commons (Public domain)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:A_Croatian_military_transport_truck_begins_convoy_operations_during_Bull_Run_5_5,_(4471203).jpg",
+  },
+  {
+    group: 1,
+    title: "Motor Transport Spare Parts",
+    description: "Genuine and OEM spare parts for light, medium and heavy vehicle fleets.",
+    items: ["Engine & transmission parts", "Brake, clutch & suspension parts", "Filters, belts & hoses", "Tyres & tubes", "Lubricants & fluids"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Alarm_bells%21_%2825681917701%29.jpg/960px-Alarm_bells%21_%2825681917701%29.jpg",
+    imageCredit: "Photo: Riley from Christchurch, New Zealand / Wikimedia Commons (CC BY 2.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Alarm_bells!_(25681917701).jpg",
+  },
+  {
+    group: 1,
+    title: "Batteries",
+    description: "Automotive, heavy-duty and standby batteries for vehicles, generators and equipment.",
+    items: ["Automotive batteries", "Heavy-duty truck batteries", "Maintenance-free batteries", "Standby & UPS batteries"],
+    image: "https://upload.wikimedia.org/wikipedia/commons/0/04/Batterie_TUNDRA_EFB.jpg",
+    imageCredit: "Photo: Rombat france / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Batterie_TUNDRA_EFB.jpg",
+  },
+  {
+    group: 2,
+    title: "Signal & Communication Equipment",
+    description: "Radio and communication sets with their accessories and spares.",
+    items: ["Radio transceivers", "Antennas & masts", "Headsets & handsets", "Communication spares"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Radio_operator_15th_obrar.jpg/960px-Radio_operator_15th_obrar.jpg",
+    imageCredit: "Photo: Ukrainian Ground Forces / Wikimedia Commons (CC BY 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Radio_operator_15th_obrar.jpg",
+  },
+  {
+    group: 2,
+    title: "Electronic Equipment & Spares",
+    description: "Electronic equipment, modules and components for repair and replacement.",
+    items: ["Electronic modules & PCBs", "Components & ICs", "Power supplies", "Connectors & cables"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Electronic_components_in_Printed_Circuit_Board.jpg/960px-Electronic_components_in_Printed_Circuit_Board.jpg",
+    imageCredit: "Photo: Soumyapatra13 / Wikimedia Commons (CC BY-SA 3.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Electronic_components_in_Printed_Circuit_Board.jpg",
+  },
+  {
+    group: 2,
+    title: "Electrical Equipment",
+    description: "Switchgear, distribution panels, cables and other electrical equipment and spares.",
+    items: ["Switchgear & panels", "Circuit breakers", "Cables & wires", "Lighting equipment"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Salasel_electric_services_switchgear_made_in_oman.jpg/960px-Salasel_electric_services_switchgear_made_in_oman.jpg",
+    imageCredit: "Photo: Majidaltoubi / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Salasel_electric_services_switchgear_made_in_oman.jpg",
+  },
+  {
+    group: 3,
+    title: "Medicine & Medical Stores",
+    description: "Medicines, consumables and other medical stores for hospitals and field units.",
+    items: ["Medicines", "Medical consumables", "Surgical items", "First-aid stores"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Pills_and_medicines_02.jpg/960px-Pills_and_medicines_02.jpg",
+    imageCredit: "Photo: BuhaM / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Pills_and_medicines_02.jpg",
+  },
+  {
+    group: 3,
+    title: "Electromedical Equipment",
+    description: "Diagnostic, monitoring and operating-theatre equipment.",
+    items: ["Patient monitors", "Diagnostic equipment", "Operating-theatre equipment", "Hospital furniture"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Laparoscopic_operating_theatre.jpg/960px-Laparoscopic_operating_theatre.jpg",
+    imageCredit: "Photo: Dr. Jayesh Amin / Wikimedia Commons (CC BY-SA 3.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Laparoscopic_operating_theatre.jpg",
+  },
+  {
+    group: 5,
+    title: "Clothing & Footwear",
+    description: "Uniforms, combat clothing, boots and personal equipment.",
+    items: ["Uniforms", "Combat boots", "Raincoats & jackets", "Personal equipment"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Combat_boots_type_2_%28Japan_Ground_Self-Defense_Force%29.jpg/960px-Combat_boots_type_2_%28Japan_Ground_Self-Defense_Force%29.jpg",
+    imageCredit: "Photo: Seen7 / Wikimedia Commons (CC0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Combat_boots_type_2_(Japan_Ground_Self-Defense_Force).jpg",
+  },
+  {
+    group: 5,
+    title: "Tentage, Barrack & Camp Equipment",
+    description: "Tents, barrack and camp equipment, and hospital general stores.",
+    items: ["Tents & tarpaulins", "Barrack furniture & bedding", "Camp equipment", "Hospital general stores"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/JGSDF_Military_tents_and_boats_at_the_Camp_Okubo.jpg/960px-JGSDF_Military_tents_and_boats_at_the_Camp_Okubo.jpg",
+    imageCredit: "Photo: Brakeet / Wikimedia Commons (CC0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:JGSDF_Military_tents_and_boats_at_the_Camp_Okubo.jpg",
+  },
+  {
+    group: 6,
+    title: "Workshop Equipment",
+    description: "Workshop machinery for maintenance and repair.",
+    items: ["Lathes & milling machines", "Welding equipment", "Workshop presses & lifts", "Workbenches"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/In_North_American%27s_modern_machine_shop%2C_another_aircraft_part_is_finished_on_a_huge_turret_lathe%2C_North_American-_Aviation%2C_Inc%2C_Inglewood%2C_Calif.jpg/960px-In_North_American%27s_modern_machine_shop%2C_another_aircraft_part_is_finished_on_a_huge_turret_lathe%2C_North_American-_Aviation%2C_Inc%2C_Inglewood%2C_Calif.jpg",
+    imageCredit: "Photo: Alfred T. Palmer / Wikimedia Commons (Public domain)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:In_North_American%27s_modern_machine_shop,_another_aircraft_part_is_finished_on_a_huge_turret_lathe,_North_American-_Aviation,_Inc,_Inglewood,_Calif.jpg",
+  },
+  {
+    group: 6,
+    title: "Test & Measuring Equipment",
+    description: "Test, measuring and calibration instruments.",
+    items: ["Oscilloscopes", "Multimeters", "Calibration tools", "Diagnostic testers"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Tektronix_Oscilloscope_475A.jpg/960px-Tektronix_Oscilloscope_475A.jpg",
+    imageCredit: "Photo: Pittigrilli / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Tektronix_Oscilloscope_475A.jpg",
+  },
+  {
+    group: 7,
+    title: "Food & Forage",
+    description: "Food, ration items, forage and ASC stores.",
+    items: ["Rice, pulses & ration items", "Forage", "ASC stores"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Philippines_worker.jpg/960px-Philippines_worker.jpg",
+    imageCredit: "Photo: CocoyAguilar / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Philippines_worker.jpg",
+  },
+  {
+    group: 7,
+    title: "Hygiene & Cleaning Chemicals",
+    description: "Hygiene, sanitation and cleaning products.",
+    items: ["Disinfectants", "Cleaning chemicals", "Soap & sanitation products"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Cleaning_product_refills_in_Kindly.jpg/960px-Cleaning_product_refills_in_Kindly.jpg",
+    imageCredit: "Photo: Andy Li / Wikimedia Commons (CC0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Cleaning_product_refills_in_Kindly.jpg",
+  },
+  {
+    group: 8,
+    title: "Machines & Tools",
+    description: "Hand tools, power tools and machines for workshops and field use.",
+    items: ["Hand tool sets", "Power tools", "Industrial machines", "Pumps & compressors"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Hand-tool_set_with_bits_and_accessories_arranged_on_a_white_surface..jpg/960px-Hand-tool_set_with_bits_and_accessories_arranged_on_a_white_surface..jpg",
+    imageCredit: "Photo: Wilfredor / Wikimedia Commons (CC0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Hand-tool_set_with_bits_and_accessories_arranged_on_a_white_surface..jpg",
+  },
+  {
+    group: 8,
+    title: "Ground Equipment & Generators",
+    description: "Generators and ground support equipment for depots, ports and field operations.",
+    items: ["Diesel generators", "Ground support equipment", "Lifting & handling equipment"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Sudhir_diesel_generator.jpg/960px-Sudhir_diesel_generator.jpg",
+    imageCredit: "Photo: Microrao / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Sudhir_diesel_generator.jpg",
+  },
+  {
+    group: 9,
+    title: "Stationery & Office Stores",
+    description: "Stationery, office equipment and office stores.",
+    items: ["Stationery & paper", "Office equipment", "Office furniture", "IT consumables"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Stationery_at_a_shop_in_HiroshimaP1010373.jpg/960px-Stationery_at_a_shop_in_HiroshimaP1010373.jpg",
+    imageCredit: "Photo: RF Vila / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Stationery_at_a_shop_in_HiroshimaP1010373.jpg",
+  },
+  {
+    group: 9,
+    title: "Photographic Equipment",
+    description: "Cameras, lenses and photographic accessories.",
+    items: ["Cameras", "Lenses", "Photographic accessories"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/003_2019_12_14_Spiegel.jpg/960px-003_2019_12_14_Spiegel.jpg",
+    imageCredit: "Photo: Friedrich Haag / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:003_2019_12_14_Spiegel.jpg",
+  },
+  {
+    group: 11,
+    title: "Construction Equipment",
+    description: "Excavators and other construction equipment.",
+    items: ["Excavators", "Earth-moving equipment", "Concrete equipment"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caterpillar_330_excavator_on_a_pile_of_dirt.jpg/960px-Caterpillar_330_excavator_on_a_pile_of_dirt.jpg",
+    imageCredit: "Photo: Matthew T Rader / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Caterpillar_330_excavator_on_a_pile_of_dirt.jpg",
+  },
+  {
+    group: 11,
+    title: "Construction Materials",
+    description: "Steel, cement, pipes and other materials for civil works.",
+    items: ["Steel & rebar", "Cement", "Pipes & fittings", "Geo-bags & geotextile"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/A_bunch_of_rebar_up_close.jpg/960px-A_bunch_of_rebar_up_close.jpg",
+    imageCredit: "Photo: W.carter / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg",
+  },
+  {
+    group: 11,
+    title: "Hardware & General Engineering Stores",
+    description: "Fasteners, fittings and general engineering stores.",
+    items: ["Bolts, nuts & washers", "Fittings", "Valves", "General engineering stores"],
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/34/Bolts_Nuts_and_Washers_3D.JPG",
+    imageCredit: "Photo: TeWeBs / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Bolts_Nuts_and_Washers_3D.JPG",
+  },
+  {
+    group: 11,
+    title: "Rubber Dredging Hoses",
+    description: "Flanged rubber discharge and suction hoses for dredgers and pipelines.",
+    items: ["Discharge hoses", "Suction hoses", "Floating hoses", "Flanges & couplings"],
+    image: "/images/supply/dredging-hose-floating.jpg",
+    imageCredit: "",
+    imageSource: "",
+  },
+  {
+    group: 12,
+    title: "Paints & Coatings",
+    description: "Paints, marine and protective coatings.",
+    items: ["Paints", "Marine coatings", "Protective coatings", "Primers & thinners"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Open_Soy_Paint_Cans_%2810481725136%29.jpg/960px-Open_Soy_Paint_Cans_%2810481725136%29.jpg",
+    imageCredit: "Photo: United Soybean Board / Wikimedia Commons (CC BY 2.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Open_Soy_Paint_Cans_(10481725136).jpg",
+  },
+  {
+    group: 12,
+    title: "Chemicals",
+    description: "Industrial chemicals, sealants and lubricants.",
+    items: ["Industrial chemicals", "Sealants & adhesives", "Lubricants"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Barrels_filled_with_sealants.jpg/960px-Barrels_filled_with_sealants.jpg",
+    imageCredit: "Photo: Cjp24 / Wikimedia Commons (CC BY-SA 3.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Barrels_filled_with_sealants.jpg",
+  },
+  {
+    group: 12,
+    title: "Packing Materials",
+    description: "Cartons, wrapping and other packing materials.",
+    items: ["Cartons & boxes", "Wrapping & cushioning", "Pallets & crates"],
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ndawara_packaging_production_unit%2C_production_of_cardboard_boxes_%2805%29.JPG/960px-Ndawara_packaging_production_unit%2C_production_of_cardboard_boxes_%2805%29.JPG",
+    imageCredit: "Photo: Bdx / Wikimedia Commons (CC BY-SA 4.0)",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Ndawara_packaging_production_unit,_production_of_cardboard_boxes_(05).JPG",
+  },
 ];
 
 export type ClientItem = { name: string; full: string; image?: string };
@@ -856,7 +1135,7 @@ export const licenses = [
   "1st Class Contractor License",
   "Import Registration Certificate (IRC)",
   "Trade License — Dhaka Cantonment Board",
-  "DGDP Enlisted Local Supplier",
+  "DGDP Enlisted Supplier — Local & Foreign Currency",
   "CAAB Enlisted Contractor — Class A (Unlimited)",
   "Electrical Contractor License — Class A, B & C",
 ];
@@ -888,7 +1167,7 @@ export type FaqItem = { q: string; a: string };
 export const faqs: FaqItem[] = [
   {
     q: "Is AHS Enterprise an enlisted government supplier?",
-    a: "Yes. We are enlisted with the Directorate General of Defence Purchase (DGDP) as a local-currency supplier, enlisted with the Civil Aviation Authority of Bangladesh (CAAB) as a Class A Unlimited (Civil & E/M) contractor, and hold active enlistments with BIWTA, RAJUK, PWD, RHD and several other government authorities.",
+    a: "Yes. We are enlisted with the Directorate General of Defence Purchase (DGDP) as a supplier in local and foreign currency, enlisted with the Civil Aviation Authority of Bangladesh (CAAB) as a Class A Unlimited (Civil & E/M) contractor, and hold active enlistments with BIWTA, RAJUK, PWD, RHD and several other government authorities.",
   },
   {
     q: "What licenses and registrations do you hold?",
@@ -1150,3 +1429,121 @@ export const defaultSettings: SiteSettings = {
   credentials,
   proprietorMessage,
 };
+
+/* ---------------------------------------------------------------------------
+ * License documents (public /licenses page). Scans taken from the company
+ * profile PDF. Edit them in the admin panel after importing them there.
+ * ------------------------------------------------------------------------- */
+
+export type LicenseDoc = {
+  title: string;
+  issuer: string;
+  /** short group label shown as a tag, e.g. "Defence" */
+  category: string;
+  /** licence / enlistment / letter number (optional) */
+  reference?: string;
+  /** e.g. "Valid to 1 Feb 2028" or "Since November 2023" (optional) */
+  validity?: string;
+  description: string;
+  /** one or more page scans; the first one is the cover image */
+  images: string[];
+  /** false = imported hidden (shown on the website only after the admin ticks "Visible") */
+  published?: boolean;
+  updatedAt?: string;
+};
+
+const L = (f: string) => `/images/licenses/${f}.jpg`;
+
+export const licenseDocuments: LicenseDoc[] = [
+  {
+    title: "Trade Licence",
+    issuer: "Dhaka Cantonment Board",
+    category: "Trade & Tax",
+    description: "Trade licence for contracting, supply, import and indenting business, renewed every fiscal year.",
+    images: [L("trade-licence-1"), L("trade-licence-2"), L("trade-licence-3")],
+  },
+  {
+    title: "MES Enlisted Contractor — Class C",
+    issuer: "Military Engineer Services (Navy), Directorate of Works & Chief Engineer (Navy)",
+    category: "Defence",
+    validity: "Valid to 1 Feb 2028",
+    description: "Enlisted as a Class C contractor with MES (Navy) for RCC buildings, steel structures, roads, bridges, water supply, electrical and electro-mechanical works, and supply of materials.",
+    images: [L("mes-enlistment")],
+  },
+  {
+    title: "DGDP Enlisted Supplier — Local & Foreign Currency",
+    issuer: "Directorate General Defence Purchase (DGDP), Ministry of Defence",
+    category: "Defence",
+    reference: "06.06.0000.207.07.6378.23",
+    validity: "Since November 2023",
+    description: "Enlisted as a supplier in local and foreign currency for ten DGDP supply groups.",
+    images: [L("dgdp-enlistment")],
+  },
+  {
+    title: "Enlisted Supplier — Naval Stores Depot Chattogram",
+    issuer: "Naval Stores Depot, Chattogram — Bangladesh Navy",
+    category: "Defence",
+    validity: "Since November 2024",
+    description: "Enlisted as a supplier with Naval Stores Depot Chattogram, eligible to take part in all depot tenders.",
+    images: [L("nsd-chattogram-enlistment")],
+  },
+  {
+    title: "Enlisted Supplier — Naval Stores Depot Khulna",
+    issuer: "Naval Stores Depot, Khulna — Bangladesh Navy",
+    category: "Defence",
+    validity: "Since January 2025",
+    description: "Enlisted as a supplier with Naval Stores Depot Khulna.",
+    images: [L("nsd-khulna-enlistment")],
+  },
+  {
+    title: "Licence Book — Enlisted Contractor",
+    issuer: "Mongla Port Authority, Civil & Hydraulic Department",
+    category: "Ports & Waterways",
+    description: "Enlisted contractor with the Civil & Hydraulic Department of Mongla Port Authority.",
+    images: [L("mongla-port-licence")],
+  },
+  {
+    title: "Enlisted Contractor — BIWTA",
+    issuer: "Bangladesh Inland Water Transport Authority (BIWTA), Conservancy & Pilotage Department",
+    category: "Ports & Waterways",
+    description: "Registered enlisted contractor with BIWTA's Conservancy & Pilotage Department, renewed every year.",
+    images: [L("biwta-enlistment")],
+  },
+  {
+    title: "Contractor Licence — PWD City Division",
+    issuer: "Public Works Department (PWD), City Division, Dhaka",
+    category: "Government Works",
+    description: "Contractor licence with the PWD City Division, Dhaka, renewed every year.",
+    images: [L("pwd-city-division-licence")],
+  },
+  {
+    title: "Enlisted Contractor — DPHE Dhaka Circle",
+    issuer: "Department of Public Health Engineering (DPHE), Dhaka Circle",
+    category: "Government Works",
+    description: "Enlisted with DPHE Dhaka Circle for tube-well sinking, electrical & mechanical installation, pipeline and small construction works, and supply of goods.",
+    images: [L("dphe-enlistment")],
+  },
+  {
+    title: "Contractor Licence — Health Engineering Department",
+    issuer: "Health Engineering Department (HED), Dhaka City Division",
+    category: "Government Works",
+    description: "Contractor licence with the Health Engineering Department, Dhaka City Division, renewed every year.",
+    images: [L("hed-licence")],
+  },
+  {
+    title: "VAT Registration Certificate (BIN)",
+    issuer: "National Board of Revenue — Customs, Excise & VAT Commissionerate, Dhaka (South)",
+    category: "Trade & Tax",
+    description: "VAT-registered business under the Value Added Tax and Supplementary Duty Act, 2012.",
+    images: [L("vat-bin-certificate")],
+  },
+  {
+    title: "Taxpayer Identification Number (TIN) Certificate",
+    issuer: "National Board of Revenue",
+    category: "Trade & Tax",
+    description: "Registered taxpayer with the National Board of Revenue.",
+    images: [L("tin-certificate")],
+    // The TIN certificate shows the proprietor's personal details: hidden until the owner chooses to show it.
+    published: false,
+  },
+];

@@ -39,7 +39,7 @@ export function Capability({
               <motion.div
                 key={c.title}
                 variants={staggerItem}
-                className="rounded-sm border border-ink/10 bg-paper p-6 shadow-sm"
+                className="card p-6"
               >
                 <Icon className="text-buoy" size={24} strokeWidth={1.6} />
                 <p className="font-display mt-5 text-lg font-bold uppercase tracking-tight text-ink">

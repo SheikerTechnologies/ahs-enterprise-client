@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Award,
   FileBadge,
   Globe2,
@@ -56,7 +58,7 @@ export function CertificateWall({ credentials }: { credentials: Credential[] }) 
               <motion.div
                 key={`${credential.title}-${i}`}
                 variants={staggerItem}
-                className="rounded-sm border border-ink/10 bg-fog p-6"
+                className="card p-6"
               >
                 <div className="flex items-start gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-buoy/25 bg-buoy/5">
@@ -81,9 +83,12 @@ export function CertificateWall({ credentials }: { credentials: Credential[] }) 
           })}
         </RevealStagger>
 
-        <p className="mt-8 font-mono text-[0.68rem] uppercase tracking-widest text-ink-muted">
-          Documents available on request
-        </p>
+        <Link
+          href="/licenses"
+          className="mt-8 inline-flex items-center gap-1.5 font-mono text-[0.68rem] font-semibold uppercase tracking-widest text-buoy hover:text-ink"
+        >
+          View the license documents <ArrowUpRight size={13} />
+        </Link>
       </div>
     </section>
   );

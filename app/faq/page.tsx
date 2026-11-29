@@ -6,13 +6,15 @@ import { Reveal } from "@/components/Reveal";
 import { getSettings } from "@/lib/content";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { jsonLd } from "@/lib/jsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Frequently Asked Questions",
   description:
     "Common questions about AHS Enterprise's licenses, enlistments, coverage area and how to submit a tender or supply enquiry.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 export const revalidate = 300;
 
@@ -23,7 +25,7 @@ export default async function FaqPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: faqs.map((f) => ({
@@ -47,8 +49,8 @@ export default async function FaqPage() {
         <section className="py-20 md:py-24">
           <div className="container-x max-w-3xl">
             <Reveal className="divide-y divide-ink/10 rounded-sm border border-ink/10 bg-fog">
-              {faqs.map((item) => (
-                <details key={item.q} className="group px-6 py-5 md:px-8">
+              {faqs.map((item, i) => (
+                <details key={`${i}-${item.q}`} className="group px-6 py-5 md:px-8">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-ink md:text-lg">
                     {item.q}
                     <ChevronDown
@@ -72,7 +74,7 @@ export default async function FaqPage() {
               </p>
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center gap-2 rounded-sm bg-amber px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-ink hover:bg-white transition-colors"
+                className="btn-amber mt-6 inline-flex items-center gap-2 rounded-sm px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest transition-colors"
               >
                 Contact Us
               </Link>

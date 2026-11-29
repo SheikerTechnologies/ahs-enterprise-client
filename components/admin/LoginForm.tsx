@@ -45,7 +45,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={busy}
-        className="w-full rounded-sm bg-amber px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-widest text-ink hover:bg-white transition-colors disabled:opacity-60"
+        className="btn-amber w-full rounded-sm px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-widest transition-colors disabled:opacity-60"
       >
         {busy ? "Signing in…" : "Sign in"}
       </button>

@@ -6,3 +6,9 @@ node_modules
 !.env.example
 
 tsconfig.tsbuildinfo
+
+# build output / deploy
+/out
+/build
+.vercel
+*.pem

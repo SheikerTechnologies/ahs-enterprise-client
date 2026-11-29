@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { HomeContent } from "@/components/HomeContent";
 import { getProjects, getServices, getClients, getSettings } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
+import { jsonLd } from "@/lib/jsonLd";
 
 export const revalidate = 300;
 
@@ -31,7 +32,7 @@ export default async function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }}
       />
       <Navbar />
       <HomeContent

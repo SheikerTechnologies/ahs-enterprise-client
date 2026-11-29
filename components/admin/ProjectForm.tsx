@@ -86,43 +86,43 @@ export function ProjectForm({ id, initial }: { id?: string; initial?: ProjectFor
     <form onSubmit={onSubmit} className="max-w-3xl space-y-8">
       <section className="grid gap-5 rounded-sm border border-ink/10 bg-white p-6 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <label className={label}>Title *</label>
-          <input className={input} required value={v.title} onChange={(e) => set("title", e.target.value)} />
+          <label htmlFor="pf-title" className={label}>Title *</label>
+          <input id="pf-title" className={input} required value={v.title} onChange={(e) => set("title", e.target.value)} />
         </div>
         <div>
-          <label className={label}>Client *</label>
-          <input className={input} required value={v.client} onChange={(e) => set("client", e.target.value)} />
+          <label htmlFor="pf-client" className={label}>Client *</label>
+          <input id="pf-client" className={input} required value={v.client} onChange={(e) => set("client", e.target.value)} />
         </div>
         <div>
-          <label className={label}>Location *</label>
-          <input className={input} required value={v.location} onChange={(e) => set("location", e.target.value)} placeholder="Aricha Ferryghat" />
+          <label htmlFor="pf-location" className={label}>Location *</label>
+          <input id="pf-location" className={input} required value={v.location} onChange={(e) => set("location", e.target.value)} placeholder="Aricha Ferryghat" />
         </div>
         <div>
-          <label className={label}>Year *</label>
-          <input className={input} required value={v.year} onChange={(e) => set("year", e.target.value)} />
+          <label htmlFor="pf-year" className={label}>Year *</label>
+          <input id="pf-year" className={input} required value={v.year} onChange={(e) => set("year", e.target.value)} />
         </div>
         <div>
-          <label className={label}>Duration *</label>
-          <input className={input} required value={v.duration} onChange={(e) => set("duration", e.target.value)} placeholder="30 Days" />
+          <label htmlFor="pf-duration" className={label}>Duration *</label>
+          <input id="pf-duration" className={input} required value={v.duration} onChange={(e) => set("duration", e.target.value)} placeholder="30 Days" />
         </div>
         <div>
-          <label className={label}>Status *</label>
-          <select className={input} value={v.status} onChange={(e) => set("status", e.target.value as ProjectFormValues["status"])}>
+          <label htmlFor="pf-status" className={label}>Status *</label>
+          <select id="pf-status" className={input} value={v.status} onChange={(e) => set("status", e.target.value as ProjectFormValues["status"])}>
             <option value="COMPLETED">Completed</option>
             <option value="ONGOING">Ongoing</option>
           </select>
         </div>
         <div>
-          <label className={label}>Scope *</label>
-          <input className={input} required value={v.scope} onChange={(e) => set("scope", e.target.value)} placeholder="Riverbank Protection" />
+          <label htmlFor="pf-scope" className={label}>Scope *</label>
+          <input id="pf-scope" className={input} required value={v.scope} onChange={(e) => set("scope", e.target.value)} placeholder="Riverbank Protection" />
         </div>
         <div className="sm:col-span-2">
-          <label className={label}>Tagline</label>
-          <input className={input} value={v.tagline} onChange={(e) => set("tagline", e.target.value)} />
+          <label htmlFor="pf-tagline" className={label}>Tagline</label>
+          <input id="pf-tagline" className={input} value={v.tagline} onChange={(e) => set("tagline", e.target.value)} />
         </div>
         <div className="sm:col-span-2">
-          <label className={label}>Summary</label>
-          <textarea className={input} rows={4} value={v.summary} onChange={(e) => set("summary", e.target.value)} />
+          <label htmlFor="pf-summary" className={label}>Summary</label>
+          <textarea id="pf-summary" className={input} rows={4} value={v.summary} onChange={(e) => set("summary", e.target.value)} />
         </div>
       </section>
 
@@ -133,12 +133,12 @@ export function ProjectForm({ id, initial }: { id?: string; initial?: ProjectFor
 
       <section className="rounded-sm border border-ink/10 bg-white p-6">
         <p className={label}>Specification rows (optional)</p>
-        <p className={`${hint} mb-4`}>Leave empty to fill them automatically from the fields above.</p>
+        <p className={`${hint} mb-4`}>Leave empty to fill them automatically from the fields above (they then stay in sync when you edit those fields).</p>
         <div className="space-y-3">
           {v.details.map((d, i) => (
             <div key={i} className="flex gap-3">
-              <input className={input} placeholder="Label" value={d.label} onChange={(e) => set("details", v.details.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
-              <input className={input} placeholder="Value" value={d.value} onChange={(e) => set("details", v.details.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} />
+              <input className={input} placeholder="Label" aria-label={`Row ${i + 1} label`} value={d.label} onChange={(e) => set("details", v.details.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
+              <input className={input} placeholder="Value" aria-label={`Row ${i + 1} value`} value={d.value} onChange={(e) => set("details", v.details.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} />
               <button type="button" aria-label="Remove row" onClick={() => set("details", v.details.filter((_, j) => j !== i))} className="px-2 text-ink-muted hover:text-buoy">
                 <Trash2 size={16} />
               </button>
@@ -156,27 +156,28 @@ export function ProjectForm({ id, initial }: { id?: string; initial?: ProjectFor
           <p className={hint}>Latitude and longitude of the site (e.g. from Google Maps). Leave empty to hide it from the map.</p>
         </div>
         <div>
-          <label className={label}>Latitude</label>
-          <input className={input} inputMode="decimal" value={v.geo.lat} onChange={(e) => set("geo", { ...v.geo, lat: e.target.value })} placeholder="23.656" />
+          <label htmlFor="pf-latitude" className={label}>Latitude</label>
+          <input id="pf-latitude" className={input} inputMode="decimal" value={v.geo.lat} onChange={(e) => set("geo", { ...v.geo, lat: e.target.value })} placeholder="23.656" />
         </div>
         <div>
-          <label className={label}>Longitude</label>
-          <input className={input} inputMode="decimal" value={v.geo.lng} onChange={(e) => set("geo", { ...v.geo, lng: e.target.value })} placeholder="89.976" />
+          <label htmlFor="pf-longitude" className={label}>Longitude</label>
+          <input id="pf-longitude" className={input} inputMode="decimal" value={v.geo.lng} onChange={(e) => set("geo", { ...v.geo, lng: e.target.value })} placeholder="89.976" />
         </div>
         <div>
-          <label className={label}>Place name</label>
-          <input className={input} value={v.geo.place} onChange={(e) => set("geo", { ...v.geo, place: e.target.value })} placeholder="Aricha" />
+          <label htmlFor="pf-place-name" className={label}>Place name</label>
+          <input id="pf-place-name" className={input} value={v.geo.place} onChange={(e) => set("geo", { ...v.geo, place: e.target.value })} placeholder="Aricha" />
         </div>
       </section>
 
       <section className="grid gap-5 rounded-sm border border-ink/10 bg-white p-6 sm:grid-cols-3">
         <div>
-          <label className={label}>Code</label>
-          <input className={input} value={v.code} onChange={(e) => set("code", e.target.value)} placeholder="auto (e.g. PRJ-27)" />
+          <label htmlFor="pf-code" className={label}>Code</label>
+          <input id="pf-code" className={input} value={v.code} onChange={(e) => set("code", e.target.value)} placeholder="auto (e.g. PRJ-27)" />
         </div>
         <div>
-          <label className={label}>URL slug</label>
-          <input className={input} value={v.slug} onChange={(e) => set("slug", e.target.value)} placeholder="auto from title" />
+          <label htmlFor="pf-url-slug" className={label}>URL slug</label>
+          <input id="pf-url-slug" className={input} value={v.slug} onChange={(e) => set("slug", e.target.value)} placeholder="auto from title" />
+          <p className={hint}>English letters only (e.g. riverbank-protection-aricha). Needed if the title is in Bangla.</p>
         </div>
         <label className="flex items-center gap-2 self-end pb-2.5 text-sm text-ink">
           <input type="checkbox" checked={v.published} onChange={(e) => set("published", e.target.checked)} className="h-4 w-4" />

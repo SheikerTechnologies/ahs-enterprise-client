@@ -4,15 +4,15 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { BangladeshMap } from "@/components/BangladeshMap";
-import { companyInfo } from "@/lib/data";
 import { getProjects } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Projects | ${companyInfo.shortName}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Projects",
   description:
     "Completed and ongoing projects delivered by AHS Enterprise for BIWTA, Bangladesh Navy, DGDP, RAJUK and other national authorities.",
-  alternates: { canonical: "/projects" },
-};
+  path: "/projects",
+});
 
 export const revalidate = 300;
 

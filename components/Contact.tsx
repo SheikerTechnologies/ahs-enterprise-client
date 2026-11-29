@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as Reac
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "./Reveal";
 import type { CompanyInfo, Office } from "@/lib/data";
-import { Phone, Mail, MapPin, ArrowUpRight, Send, MessageCircle, FileDown, CheckCircle2, AlertCircle, Loader2, X } from "lucide-react";
+import { Phone, Mail, MapPin, Send, MessageCircle, FileDown, CheckCircle2, AlertCircle, Loader2, X } from "lucide-react";
 
 type Status = { state: "idle" | "sending" | "success" | "error"; message?: string };
 
@@ -20,6 +20,9 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
   const primaryOffice = officeList[0];
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [status, setStatus] = useState<Status>({ state: "idle" });
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  const popupOpen = status.state !== "idle";
   const isSending = status.state === "sending";
   const isSuccess = status.state === "success";
   const isError = status.state === "error";
@@ -50,9 +53,20 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
     return () => window.removeEventListener("keydown", onKey);
   }, [isSuccess, isError]);
 
+  // Move keyboard focus into the pop-up while it is open, and back to the form afterwards.
+  useEffect(() => {
+    if (popupOpen) {
+      dialogRef.current?.focus();
+    } else if (returnFocus.current) {
+      returnFocus.current.focus();
+      returnFocus.current = null;
+    }
+  }, [popupOpen]);
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    returnFocus.current = document.activeElement as HTMLElement | null;
     setStatus({ state: "sending" });
     try {
       const res = await fetch("/api/contact", {
@@ -119,7 +133,7 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
                 </div>
               </div>
 
-              <div className="mt-10 hidden sm:flex gap-8 font-mono text-[0.65rem] text-white/35 tracking-wide">
+              <div className="mt-10 hidden gap-8 font-mono text-[0.65rem] tracking-wide text-white/55 sm:flex">
                 <span>23.7104° N</span>
                 <span>90.4074° E</span>
               </div>
@@ -128,7 +142,7 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
                 href={`https://wa.me/${companyInfo.phones[0].replace(/[^\d]/g, "").replace(/^0/, "88")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-sm border border-chart-green/40 bg-chart-green/10 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-chart-green hover:bg-chart-green/20 transition-colors"
+                className="mt-8 inline-flex items-center gap-2 rounded-sm border border-chart-green-light/40 bg-chart-green-light/10 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-chart-green-light hover:bg-chart-green-light/20 transition-colors"
               >
                 <MessageCircle size={14} />
                 Chat on WhatsApp
@@ -183,15 +197,15 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
 
         {/* Offices */}
         <Reveal delay={0.1} className="mt-10">
-          <p className="eyebrow flex items-center gap-3 text-ink-muted">
-            <span className="h-px w-8 bg-amber" />
+          <p className="eyebrow flex items-center gap-3 text-buoy">
+            <span className="h-px w-8 bg-buoy" />
             Our Offices
           </p>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {officeList.map((office) => (
+            {officeList.map((office, i) => (
               <div
-                key={office.label}
-                className="rounded-sm border border-ink/10 bg-white p-6"
+                key={`${i}-${office.label}`}
+                className="card p-6"
               >
                 <p className="font-mono text-[0.65rem] uppercase tracking-widest text-buoy">
                   {office.label}
@@ -222,7 +236,7 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
           >
             {officeList.map((office, i) => (
               <button
-                key={office.label}
+                key={`${i}-${office.label}`}
                 ref={(el) => {
                   tabRefs.current[i] = el;
                 }}
@@ -277,6 +291,15 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
             onClick={closePopup}
           >
             <motion.div
+              ref={dialogRef}
+              tabIndex={-1}
+              onKeyDown={(e) => {
+                // keep Tab inside the pop-up (its only control is the close button)
+                if (e.key === "Tab") {
+                  e.preventDefault();
+                  (dialogRef.current?.querySelector("button") ?? dialogRef.current)?.focus();
+                }
+              }}
               role="alertdialog"
               aria-modal="true"
               aria-labelledby="enquiry-popup-title"
@@ -285,7 +308,7 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="relative w-full max-w-md overflow-hidden rounded-sm border border-ink/10 bg-paper p-8 shadow-[0_40px_80px_-40px_rgba(10,37,64,0.7)]"
+              className="relative w-full max-w-md overflow-hidden rounded-sm border border-line bg-paper p-8 outline-none shadow-[0_40px_80px_-40px_rgba(35,35,33,0.55)]"
               onClick={(e) => e.stopPropagation()}
             >
               <div
@@ -338,7 +361,7 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
                     {isError && <AlertCircle size={30} />}
                   </motion.div>
 
-                  <p className="eyebrow mt-5 text-ink-muted">Enquiry Status</p>
+                  <p className="eyebrow mt-5 text-buoy">Enquiry Status</p>
                   <h3
                     id="enquiry-popup-title"
                     className="font-display mt-2 text-2xl font-extrabold uppercase tracking-tight text-ink"

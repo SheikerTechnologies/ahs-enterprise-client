@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin, Calendar } from "lucide-react";
 import { Reveal, RevealStagger, staggerItem } from "./Reveal";
 import { StatusStamp } from "./StatusStamp";
+import { LinkPendingLoader } from "./LinkPendingLoader";
 import type { Project } from "@/lib/data";
 
 function ProjectCard({
@@ -23,8 +24,9 @@ function ProjectCard({
     <Link
       href={`/projects/${project.slug}`}
       tabIndex={duplicate ? -1 : undefined}
-      className={`group relative block overflow-hidden rounded-sm border border-ink/10 bg-ink shadow-sm transition-shadow hover:shadow-xl ${className}`}
+      className={`card-dark group relative block overflow-hidden rounded-sm border border-white/10 bg-ink ${className}`}
     >
+      <LinkPendingLoader />
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={project.image}

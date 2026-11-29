@@ -1,15 +1,16 @@
-import { companyInfo } from "@/lib/data";
 import { getProject, getProjects } from "@/lib/content";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StatusStamp } from "@/components/StatusStamp";
 import { CornerMarks } from "@/components/CornerMarks";
+import { LinkPendingLoader } from "@/components/LinkPendingLoader";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin, Calendar, Clock, Layers, BadgeCheck } from "lucide-react";
 import type { Metadata } from "next";
+import { jsonLd } from "@/lib/jsonLd";
 
 export const revalidate = 300;
 
@@ -24,8 +25,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
-  if (!project) return { title: "Project Not Found | AHS Enterprise" };
-  const title = `${project.title} | ${companyInfo.shortName}`;
+  if (!project) return { title: "Project Not Found" };
+  // The root layout's title template adds " | AHS Enterprise".
+  const title = project.title;
   const imageAlt = `${project.title} — ${project.location}`;
   return {
     title,
@@ -58,7 +60,8 @@ export default async function ProjectPage({
 
   const projects = await getProjects();
   const idx = projects.findIndex((p) => p.slug === slug);
-  const next = projects[(idx + 1) % projects.length];
+  const nextProject = projects[(idx + 1) % projects.length];
+  const next = nextProject && nextProject.slug !== project.slug ? nextProject : null;
 
   const specIcons = [Layers, MapPin, Calendar, Clock, Layers, Layers];
   const imageAlt = `${project.title} — ${project.location}`;
@@ -72,7 +75,7 @@ export default async function ProjectPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(crumbsJsonLd) }}
       />
       <Navbar />
       <main id="main" className="bg-paper">
@@ -82,8 +85,9 @@ export default async function ProjectPage({
           <div className="container-x relative">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/50 hover:text-amber transition-colors"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/60 transition-colors hover:text-amber"
             >
+              <LinkPendingLoader label="Loading projects" />
               <ArrowLeft size={14} />
               All Projects
             </Link>
@@ -122,9 +126,9 @@ export default async function ProjectPage({
 
               {project.gallery.length > 1 && (
                 <div className="mt-4 grid grid-cols-3 gap-4">
-                  {project.gallery.slice(1).map((img) => (
+                  {project.gallery.slice(1).map((img, i) => (
                     <div
-                      key={img}
+                      key={`${i}-${img}`}
                       className="relative aspect-square overflow-hidden rounded-sm border border-ink/10"
                     >
                       <Image
@@ -157,7 +161,7 @@ export default async function ProjectPage({
                     const Icon = specIcons[i % specIcons.length];
                     return (
                       <div
-                        key={d.label}
+                        key={`${i}-${d.label}`}
                         className="flex items-center justify-between gap-4 py-3.5"
                       >
                         <span className="flex items-center gap-2.5 text-xs uppercase tracking-wide text-ink-muted">
@@ -198,7 +202,7 @@ export default async function ProjectPage({
                 </p>
                 <Link
                   href="/contact"
-                  className="mt-6 inline-flex items-center gap-2 rounded-sm bg-amber px-5 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-ink hover:bg-white transition-colors"
+                  className="btn-amber mt-6 inline-flex items-center gap-2 rounded-sm px-5 py-3 font-mono text-xs font-semibold uppercase tracking-widest transition-colors"
                 >
                   Request a Quote
                   <ArrowUpRight size={14} />
@@ -209,12 +213,14 @@ export default async function ProjectPage({
         </section>
 
         {/* Next project */}
+        {next && (
         <section className="border-t border-ink/10 bg-fog py-14">
           <div className="container-x">
             <Link
               href={`/projects/${next.slug}`}
               className="group flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
             >
+              <LinkPendingLoader />
               <div>
                 <p className="font-mono text-[0.68rem] uppercase tracking-widest text-ink-muted">
                   Next Project — {next.code}
@@ -230,6 +236,7 @@ export default async function ProjectPage({
             </Link>
           </div>
         </section>
+        )}
       </main>
       <Footer />
     </>

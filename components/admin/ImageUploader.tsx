@@ -45,7 +45,7 @@ const btn =
 export function ImageField({
   id, text, value, onChange, folder = "projects", hint,
 }: { id: string; text: string; value: string; onChange: (v: string) => void; folder?: string; hint?: string }) {
-  const up = useUploader(folder, onChange);
+  const { ref: fileRef, ...up } = useUploader(folder, onChange);
   return (
     <div>
       <label htmlFor={id} className={label}>{text}</label>
@@ -58,15 +58,15 @@ export function ImageField({
         )}
         <div className="min-w-[220px] flex-1 space-y-2">
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={up.busy} onClick={() => up.ref.current?.click()} className={btn}>
+            <button type="button" disabled={up.busy} onClick={() => fileRef.current?.click()} className={btn}>
               <ImagePlus size={14} /> {up.busy ? "Uploading…" : value ? "Replace image" : "Upload image"}
             </button>
             {value && (
               <button type="button" onClick={() => onChange("")} className={`${btn} text-buoy`}>Remove</button>
             )}
           </div>
-          <input ref={up.ref} type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml" className="hidden" onChange={(e) => up.onFiles(e.target.files)} />
-          <input id={id} className={input} value={value} onChange={(e) => onChange(e.target.value)} placeholder="…or paste an image path or link" />
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => up.onFiles(e.target.files)} />
+          <input id={id} className={input} value={value} onChange={(e) => onChange(e.target.value)} placeholder="…or paste a site path, e.g. /images/gallery/road-1.jpg" />
           {hint && <p className="text-xs text-ink-muted">{hint}</p>}
           <p role="alert" aria-live="polite" className="min-h-4 text-xs text-buoy">{up.error}</p>
         </div>
@@ -75,8 +75,10 @@ export function ImageField({
   );
 }
 
-export function GalleryField({ value, onChange, folder = "projects" }: { value: string[]; onChange: (v: string[]) => void; folder?: string }) {
-  const up = useUploader(folder, (url) => onChange([...value, url]));
+export function GalleryField({
+  value, onChange, folder = "projects", text = "More gallery images", hint,
+}: { value: string[]; onChange: (v: string[]) => void; folder?: string; text?: string; hint?: string }) {
+  const { ref: fileRef, ...up } = useUploader(folder, (url) => onChange([...value, url]));
   const move = (i: number, d: number) => {
     const j = i + d;
     if (j < 0 || j >= value.length) return;
@@ -86,7 +88,8 @@ export function GalleryField({ value, onChange, folder = "projects" }: { value: 
   };
   return (
     <div>
-      <p className={label}>More gallery images</p>
+      <p className={label}>{text}</p>
+      {hint && <p className="-mt-0.5 mb-2 text-xs text-ink-muted">{hint}</p>}
       <div className="space-y-2">
         {value.map((url, i) => (
           <div key={i} className="flex items-center gap-3 rounded-sm border border-ink/10 bg-fog/50 p-2">
@@ -100,10 +103,10 @@ export function GalleryField({ value, onChange, folder = "projects" }: { value: 
         ))}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="button" disabled={up.busy} onClick={() => up.ref.current?.click()} className={btn}>
+        <button type="button" disabled={up.busy} onClick={() => fileRef.current?.click()} className={btn}>
           <ImagePlus size={14} /> {up.busy ? "Uploading…" : "Upload images"}
         </button>
-        <input ref={up.ref} type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml" className="hidden" onChange={(e) => up.onFiles(e.target.files)} />
+        <input ref={fileRef} type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => up.onFiles(e.target.files)} />
         <p role="alert" aria-live="polite" className="text-xs text-buoy">{up.error}</p>
       </div>
     </div>

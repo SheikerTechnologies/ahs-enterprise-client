@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { jsonLd } from "@/lib/jsonLd";
 
 export function PageHeader({
   eyebrow,
@@ -16,22 +17,22 @@ export function PageHeader({
   /** Path of this page, e.g. "/about" — used for BreadcrumbList JSON-LD. */
   path: string;
 }) {
-  const jsonLd = breadcrumbJsonLd([
+  const crumbsLd = breadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: crumb, path },
   ]);
 
   return (
-    <section className="relative bg-ink pt-28 pb-14 text-white md:pt-36 md:pb-16 overflow-hidden">
+    <section className="roof-bottom relative overflow-hidden bg-ink pt-28 pb-20 text-white md:pt-36 md:pb-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(crumbsLd) }}
       />
       <div className="absolute inset-0 blueprint-grid" />
       <div className="container-x relative">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white/45"
+          className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white/60"
         >
           <Link href="/" className="hover:text-amber transition-colors">
             Home

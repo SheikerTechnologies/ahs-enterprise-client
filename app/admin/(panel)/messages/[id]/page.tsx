@@ -5,6 +5,7 @@ import { ArrowLeft, Mail } from "lucide-react";
 import { connectDB } from "@/lib/mongodb";
 import { ContactMessageModel } from "@/lib/models/ContactMessage";
 import { MessageActions } from "@/components/admin/MessageActions";
+import { requireAdminPage } from "@/lib/adminPage";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ const fmt = (d: Date | string) =>
   new Date(d).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", dateStyle: "full", timeStyle: "short" });
 
 export default async function MessagePage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const { id } = await params;
   if (!mongoose.isValidObjectId(id)) notFound();
   await connectDB();
