@@ -4,8 +4,11 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { Clients } from "@/components/Clients";
 import { CertificateWall } from "@/components/CertificateWall";
-import { TrustStrip } from "@/components/TrustStrip";
-import { getClients, getSettings } from "@/lib/content";
+import { StatsStrip } from "@/components/StatsStrip";
+import { ContactCta } from "@/components/home/ContactCta";
+import { ClientDirectory } from "@/components/clients/ClientDirectory";
+import { BankingTrust } from "@/components/clients/BankingTrust";
+import { getClients, getLicenses, getProjects, getSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,7 +21,19 @@ export const metadata: Metadata = pageMetadata({
 export const revalidate = 300;
 
 export default async function ClientsPage() {
-  const [clients, settings] = await Promise.all([getClients(), getSettings()]);
+  const [clients, settings, projects, licenses] = await Promise.all([
+    getClients(),
+    getSettings(),
+    getProjects(),
+    getLicenses(),
+  ]);
+  const facts = [
+    { value: `${clients.length}`, label: "Client authorities" },
+    { value: `${projects.length}`, label: "Projects on record" },
+    { value: `${licenses.length}`, label: "Licences & enlistments" },
+    { value: `${settings.bankingPartners.length}`, label: "Banking partners" },
+  ];
+
   return (
     <>
       <Navbar />
@@ -30,13 +45,12 @@ export default async function ClientsPage() {
           title="Clients & Partners"
           subtitle="A distinguished portfolio of government bodies, defense sectors, engineering authorities and banking partners."
         />
+        <StatsStrip stats={facts} />
         <Clients clients={clients} />
+        <ClientDirectory clients={clients} projects={projects} />
         <CertificateWall credentials={settings.credentials} />
-        <TrustStrip
-          bankingPartners={settings.bankingPartners}
-          licenses={settings.licenses}
-          bankSolvency={settings.bankSolvency}
-        />
+        <BankingTrust bankingPartners={settings.bankingPartners} bankSolvency={settings.bankSolvency} />
+        <ContactCta company={settings.company} />
       </main>
       <Footer />
     </>

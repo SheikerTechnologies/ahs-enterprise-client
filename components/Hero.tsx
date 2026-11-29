@@ -3,8 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BadgeCheck } from "lucide-react";
 import type { Stat } from "@/lib/data";
+
+const credentials = [
+  "DGDP Enlisted Supplier",
+  "1st Class Contractor",
+  "CAAB Class A Contractor",
+  "Naval Stores Enlisted",
+];
 
 export function Hero({ stats }: { stats: Stat[] }) {
   return (
@@ -78,11 +85,29 @@ export function Hero({ stats }: { stats: Stat[] }) {
             </Link>
           </motion.div>
 
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            aria-label="Credentials"
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {credentials.map((c) => (
+              <li
+                key={c}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-wider text-white/80"
+              >
+                <BadgeCheck size={13} className="text-amber" aria-hidden />
+                {c}
+              </li>
+            ))}
+          </motion.ul>
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-4"
+            className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-4"
           >
             {stats.map((s) => (
               <div key={s.label}>

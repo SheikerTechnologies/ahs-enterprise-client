@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HomeContent } from "@/components/HomeContent";
-import { getProjects, getServices, getClients, getSettings } from "@/lib/content";
+import {
+  getProjects,
+  getServices,
+  getClients,
+  getSettings,
+  getSupplyCategories,
+  getLicenses,
+} from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/jsonLd";
 
@@ -21,11 +28,13 @@ const websiteJsonLd = {
 };
 
 export default async function Home() {
-  const [projects, services, clients, settings] = await Promise.all([
+  const [projects, services, clients, settings, supplyCategories, licenses] = await Promise.all([
     getProjects(),
     getServices(),
     getClients(),
     getSettings(),
+    getSupplyCategories(),
+    getLicenses(),
   ]);
 
   return (
@@ -39,9 +48,9 @@ export default async function Home() {
         projects={projects}
         services={services}
         clients={clients}
-        stats={settings.stats}
-        company={settings.company}
-        faqs={settings.faqs}
+        supplyCategories={supplyCategories}
+        licenses={licenses}
+        settings={settings}
       />
       <Footer />
     </>

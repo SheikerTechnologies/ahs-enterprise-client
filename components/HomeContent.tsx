@@ -1,32 +1,50 @@
 import { Hero } from "./Hero";
 import { Services } from "./Services";
 import { Capability } from "./Capability";
-import { Clients } from "./Clients";
 import { ProjectsGrid } from "./ProjectsGrid";
 import { Faq } from "./Faq";
+import { TrustedBy } from "./home/TrustedBy";
+import { CoverageMap } from "./home/CoverageMap";
+import { LicenseHighlights } from "./home/LicenseHighlights";
+import { ProprietorTeaser } from "./home/ProprietorTeaser";
+import { ContactCta } from "./home/ContactCta";
 import type {
   ClientItem,
-  CompanyInfo,
-  FaqItem,
+  LicenseDoc,
   Project,
   Service,
-  Stat,
+  SiteSettings,
+  SupplyCategory,
 } from "@/lib/data";
+
+/** One photo card per DGDP group (in the admin's order), up to four. */
+function supplyHighlights(categories: SupplyCategory[]): SupplyCategory[] {
+  const seen = new Set<string>();
+  const picked: SupplyCategory[] = [];
+  for (const c of categories) {
+    const key = c.group == null ? "other" : String(c.group);
+    if (!c.image || seen.has(key)) continue;
+    seen.add(key);
+    picked.push(c);
+    if (picked.length === 4) break;
+  }
+  return picked;
+}
 
 export function HomeContent({
   projects,
   services,
   clients,
-  stats,
-  company,
-  faqs,
+  supplyCategories,
+  licenses,
+  settings,
 }: {
   projects: Project[];
   services: Service[];
   clients: ClientItem[];
-  stats: Stat[];
-  company: CompanyInfo;
-  faqs: FaqItem[];
+  supplyCategories: SupplyCategory[];
+  licenses: LicenseDoc[];
+  settings: SiteSettings;
 }) {
   const yearValue = (year: string) => Number.parseInt(year, 10) || 0;
   const featured = [...projects]
@@ -41,40 +59,24 @@ export function HomeContent({
 
   return (
     <>
-      <Hero stats={stats} />
-      <Services services={services} defenseSupplyGroups={["Motor Transport & Spares", "Signal, Electrical & Electronic Equipment", "Medical & Electromedical Equipment", "Construction Equipment, Materials & Hardware"]} />
+      <Hero stats={settings.stats} />
+      <TrustedBy clients={clients} />
+      <Services
+        services={services}
+        defenseSupplyGroups={settings.defenseSupplyGroups}
+        supplyHighlights={supplyHighlights(supplyCategories)}
+      />
       <Capability
-        capability={[
-          { title: "Emergency Work", evidence: "6-day execution turnaround" },
-          { title: "River Protection", evidence: "10+ geo-bag dumping projects" },
-          { title: "Marine Equipment", evidence: "Buoy, chain & navigation-tool installation" },
-          { title: "Repair Work", evidence: "Pontoon & ferry-ghat restoration" },
-        ]}
-        executionStrengths={[
-          "Fast mobilization",
-          "Multi-location operation",
-          "Government coordination capability",
-        ]}
-        riskHandling={["High water-flow conditions", "Emergency execution pressure", "Remote logistics"]}
+        capability={settings.capability}
+        executionStrengths={settings.executionStrengths}
+        riskHandling={settings.riskHandling}
       />
       <ProjectsGrid projects={featured} marquee />
-      <Clients clients={clients} />
-      <section className="bg-paper py-20">
-        <div className="container-x">
-          <div className="rounded-sm border border-ink/10 bg-fog p-8 md:p-10">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-buoy">
-              Trusted across Bangladesh
-            </p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold uppercase leading-tight text-ink sm:text-4xl">
-              Built on delivery, accountability, and local reach.
-            </h2>
-            <p className="mt-4 max-w-2xl text-ink-muted">
-              {company.name} serves public-sector institutions, defense-linked procurement, and private development with practical execution. Our team mobilizes quickly and stays focused on quality control, cost efficiency, and dependable timelines.
-            </p>
-          </div>
-        </div>
-      </section>
-      <Faq faqs={faqs} phones={company.phones} />
+      <CoverageMap projects={projects} />
+      <LicenseHighlights licenses={licenses} />
+      <ProprietorTeaser message={settings.proprietorMessage} company={settings.company} />
+      <Faq faqs={settings.faqs} phones={settings.company.phones} />
+      <ContactCta company={settings.company} />
     </>
   );
 }
