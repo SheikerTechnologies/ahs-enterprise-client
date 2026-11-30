@@ -1,5 +1,5 @@
 import { getProject, getProjects } from "@/lib/content";
-import { breadcrumbJsonLd, SITE_NAME } from "@/lib/seo";
+import { breadcrumbJsonLd, metaDescription, OG_LOCALE, SITE_NAME } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StatusStamp } from "@/components/StatusStamp";
@@ -10,12 +10,42 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin, Calendar, Clock, Layers, BadgeCheck } from "lucide-react";
 import type { Metadata } from "next";
+import type { Project } from "@/lib/data";
 import { jsonLd } from "@/lib/jsonLd";
 
 export const revalidate = 300;
 
 export async function generateStaticParams() {
   return (await getProjects()).map((p) => ({ slug: p.slug }));
+}
+
+const STOP_WORDS = new Set(["and", "with", "from", "work", "works", "supply", "project", "repair"]);
+const keywords = (p: Project) =>
+  new Set(
+    `${p.scope} ${p.title}`
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((w) => w.length > 3 && !STOP_WORDS.has(w))
+  );
+
+/**
+ * Up to three projects similar to this one (shared words in scope/title, then same client),
+ * shown as internal links so visitors and search engines find related work.
+ */
+function relatedProjects(project: Project, all: Project[], skipSlug?: string) {
+  const own = keywords(project);
+  return all
+    .filter((p) => p.slug !== project.slug && p.slug !== skipSlug)
+    .map((p) => {
+      let score = 0;
+      for (const w of keywords(p)) if (own.has(w)) score += 1;
+      if (p.client === project.client) score += 0.5;
+      return { p, score };
+    })
+    .filter(({ score }) => score >= 1)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ p }) => p);
 }
 
 export async function generateMetadata({
@@ -29,23 +59,24 @@ export async function generateMetadata({
   // The root layout's title template adds " | AHS Enterprise".
   const title = project.title;
   const imageAlt = `${project.title} — ${project.location}`;
+  const description = metaDescription(project.summary);
   return {
     title,
-    description: project.summary,
+    description,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
-      locale: "en_US",
+      locale: OG_LOCALE,
       siteName: SITE_NAME,
       title: `${title} | ${SITE_NAME}`,
-      description: project.summary,
+      description,
       url: `/projects/${project.slug}`,
       images: [{ url: project.image, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
-      description: project.summary,
+      description,
       images: [project.image],
     },
   };
@@ -64,6 +95,7 @@ export default async function ProjectPage({
   const idx = projects.findIndex((p) => p.slug === slug);
   const nextProject = projects[(idx + 1) % projects.length];
   const next = nextProject && nextProject.slug !== project.slug ? nextProject : null;
+  const related = relatedProjects(project, projects, next?.slug);
 
   const specIcons = [Layers, MapPin, Calendar, Clock, Layers, Layers];
   const imageAlt = `${project.title} — ${project.location}`;
@@ -213,6 +245,50 @@ export default async function ProjectPage({
             </div>
           </div>
         </section>
+
+        {/* Related projects */}
+        {related.length > 0 && (
+          <section className="border-t border-ink/10 py-14 md:py-20" aria-labelledby="related-projects">
+            <div className="container-x">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h2
+                  id="related-projects"
+                  className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink md:text-3xl"
+                >
+                  Related Projects
+                </h2>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-buoy hover:text-ink transition-colors"
+                >
+                  Our Services
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
+              <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+                {related.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="group flex h-full flex-col rounded-sm border border-ink/10 bg-fog p-6 transition-colors hover:border-buoy"
+                    >
+                      <span className="font-mono text-[0.68rem] uppercase tracking-widest text-ink-muted">
+                        {p.code} · {p.scope}
+                      </span>
+                      <span className="font-display mt-3 text-lg font-extrabold uppercase leading-tight tracking-tight text-ink group-hover:text-buoy transition-colors">
+                        {p.title}
+                      </span>
+                      <span className="mt-2 flex items-center gap-1.5 text-sm text-ink-muted">
+                        <MapPin size={13} className="shrink-0 text-buoy" />
+                        {p.client} · {p.location}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* Next project */}
         {next && (

@@ -19,6 +19,7 @@ export default async function AdminLoginPage() {
             width={LOGO_WIDTH}
             height={LOGO_HEIGHT}
             priority
+            sizes="64px"
             className="h-10 w-auto object-contain"
           />
         </span>

@@ -10,11 +10,26 @@ import { LicensePages } from "@/components/LicensePages";
 import { getLicense, getLicenses } from "@/lib/content";
 import { licenseSlug } from "@/lib/licenseSlug";
 import { pageMetadata } from "@/lib/seo";
+import type { LicenseDoc } from "@/lib/data";
 
 export const revalidate = 300;
 
 export async function generateStaticParams() {
   return (await getLicenses()).map((l) => ({ slug: licenseSlug(l.title) }));
+}
+
+/**
+ * Some licence descriptions are one short line, too thin for a search snippet, so the
+ * issuer and validity are added. pageMetadata trims the result to snippet length.
+ */
+function licenseDescription(license: LicenseDoc) {
+  const base = license.description || `${license.title}, issued by ${license.issuer}.`;
+  if (base.length >= 120) return base;
+  const issuer = base.toLowerCase().includes(license.issuer.toLowerCase()) ? "" : ` Issued by ${license.issuer}.`;
+  const validity = license.validity ? ` ${license.validity.replace(/\.?\s*$/, ".")}` : "";
+  const text = `${base.replace(/\.?\s*$/, ".")}${issuer}${validity}`;
+  const holder = " Held by M/S A H S Enterprise, Bangladesh.";
+  return text.length + holder.length <= 158 ? text + holder : text;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -23,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!license) return { title: "License Not Found" };
   const meta = pageMetadata({
     title: license.title,
-    description: license.description || `${license.title}, issued by ${license.issuer}.`,
+    description: licenseDescription(license),
     path: `/licenses/${slug}`,
   });
   // Use the licence scan as the share image.

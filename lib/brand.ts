@@ -5,5 +5,5 @@
  * on dark surfaces put it inside a white plate.
  */
 export const LOGO_SRC = "/images/logo.png";
-export const LOGO_WIDTH = 666;
-export const LOGO_HEIGHT = 327;
+export const LOGO_WIDTH = 603;
+export const LOGO_HEIGHT = 401;

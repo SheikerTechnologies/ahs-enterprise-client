@@ -60,6 +60,7 @@ export function Navbar() {
             width={LOGO_WIDTH}
             height={LOGO_HEIGHT}
             priority
+            sizes="64px"
             className="h-[34px] w-auto object-contain md:h-10"
           />
           <span className="font-display text-base leading-none font-extrabold uppercase tracking-wide text-steel md:text-lg">

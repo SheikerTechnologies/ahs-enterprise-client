@@ -12,11 +12,23 @@ import {
 } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/jsonLd";
+import { DEFAULT_OG_IMAGE, HOME_TITLE, META_DESCRIPTION, OG_LOCALE, SITE_NAME } from "@/lib/seo";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  // Next.js replaces (does not merge) the layout's openGraph, so the full object is repeated
+  // here to add the home page's own og:url.
+  openGraph: {
+    type: "website",
+    locale: OG_LOCALE,
+    siteName: SITE_NAME,
+    url: "/",
+    title: HOME_TITLE,
+    description: META_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 const websiteJsonLd = {

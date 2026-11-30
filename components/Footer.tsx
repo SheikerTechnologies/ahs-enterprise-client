@@ -42,6 +42,7 @@ export async function Footer() {
                   alt="AHS Enterprise"
                   width={LOGO_WIDTH}
                   height={LOGO_HEIGHT}
+                  sizes="64px"
                   className="h-9 w-auto object-contain"
                 />
               </span>

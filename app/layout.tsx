@@ -6,18 +6,19 @@ import type { CompanyInfo, Office } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { jsonLd } from "@/lib/jsonLd";
-import { DEFAULT_OG_IMAGE, ORGANIZATION_ID } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, HOME_TITLE, META_DESCRIPTION, OG_LOCALE, ORGANIZATION_ID } from "@/lib/seo";
 
+// Full company description for the JSON-LD entity. Pages use the shorter META_DESCRIPTION.
 const DESCRIPTION =
   "M/S A H S Enterprise — 1st Class Contractor, Importer, Exporter, Supplier & Indenting. Civil works, marine & submarine spares, riverbank protection, dredging, electrical installation and renewable power across Bangladesh since 2021.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AHS Enterprise | We Build Tomorrow",
+    default: HOME_TITLE,
     template: "%s | AHS Enterprise",
   },
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   verification: {
   google: "V7mN0JW5eIobrWrCX8r9GFMIwM-UENQgwY55Y5mw-Yc",
 },
@@ -34,17 +35,17 @@ export const metadata: Metadata = {
   authors: [{ name: "M/S A H S Enterprise" }],
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: OG_LOCALE,
     // no `url` here: it would be inherited by every page that doesn't set its own
     siteName: "AHS Enterprise",
-    title: "AHS Enterprise | We Build Tomorrow",
-    description: DESCRIPTION,
+    title: HOME_TITLE,
+    description: META_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AHS Enterprise | We Build Tomorrow",
-    description: DESCRIPTION,
+    title: HOME_TITLE,
+    description: META_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -53,12 +54,23 @@ export const viewport: Viewport = {
   themeColor: "#232321",
 };
 
+/**
+ * "+88 01625-555700" → "+8801625555700" (E.164, the format Google expects).
+ * A local number entered without the country code ("01625-555700") gets +88 added.
+ */
+const toE164 = (phone?: string) => {
+  const digits = phone?.replace(/\D/g, "");
+  if (!digits) return phone || undefined;
+  return `+${digits.startsWith("0") ? `88${digits}` : digits}`;
+};
+
 const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[], socialLinks: string[]) => {
   const allOffices = offices?.length
     ? offices
     : [{ label: "Head Office", address: companyInfo.address }];
   const primary = allOffices[0];
   const otherOffices = allOffices.slice(1);
+  const postalCode = primary.address.match(/\b(\d{4})\b\.?\s*$/)?.[1];
   return {
     "@context": "https://schema.org",
     // GeneralContractor is a LocalBusiness subtype; the @id lets other pages point to this entity.
@@ -71,7 +83,7 @@ const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[], socialLinks: s
     image: `${SITE_URL}/images/logo.png`,
     logo: `${SITE_URL}/images/logo.png`,
     description: DESCRIPTION,
-    telephone: companyInfo.phones[0],
+    telephone: toE164(companyInfo.phones[0]),
     email: companyInfo.email,
     foundingDate: "2021",
     areaServed: { "@type": "Country", name: "Bangladesh" },
@@ -79,11 +91,21 @@ const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[], socialLinks: s
       "@type": "PostalAddress",
       streetAddress: primary.address,
       addressLocality: "Dhaka",
+      // e.g. "…Naya Palton, Dhaka-1000." → "1000"
+      ...(postalCode ? { postalCode } : {}),
       addressCountry: "BD",
     },
-    // TODO(owner): add `geo` (latitude/longitude), `openingHoursSpecification`
-    // and `priceRange` once those details are confirmed — the Rich Results
-    // Test flags them as recommended, but they must not be invented.
+    // Head office hours, confirmed by the owner (Nov 2026).
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        opens: "10:00",
+        closes: "18:00",
+      },
+    ],
+    // TODO(owner): add `geo` (latitude/longitude) once the exact office location
+    // is confirmed — it must not be invented.
     ...(otherOffices.length
       ? {
           location: otherOffices.map((office) => ({

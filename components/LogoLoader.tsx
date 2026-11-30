@@ -29,9 +29,9 @@ export function LogoLoader({ label = "Loading", fullscreen = false }: { label?: 
       `}</style>
 
       <div className="ahs-logo">
-        <Image src={LOGO_SRC} alt="" width={LOGO_WIDTH} height={LOGO_HEIGHT} priority className="ahs-logo-base h-auto w-full" />
+        <Image src={LOGO_SRC} alt="" width={LOGO_WIDTH} height={LOGO_HEIGHT} priority sizes="170px" className="ahs-logo-base h-auto w-full" />
         <div className="ahs-logo-fill">
-          <Image src={LOGO_SRC} alt="" width={LOGO_WIDTH} height={LOGO_HEIGHT} priority className="h-auto w-full" />
+          <Image src={LOGO_SRC} alt="" width={LOGO_WIDTH} height={LOGO_HEIGHT} priority sizes="170px" className="h-auto w-full" />
         </div>
         <span className="ahs-scan" aria-hidden="true" />
       </div>
