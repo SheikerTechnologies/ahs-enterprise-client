@@ -201,36 +201,63 @@ export default async function SupplyCategoriesPage() {
           </div>
         </section>
 
-        {/* How it works + CTA */}
-        <section className="bg-ink py-16 text-white md:py-20">
-          <div className="container-x">
-            <div className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-3">
-              {steps.map(({ icon: Icon, title, detail }, i) => (
-                <div key={title} className="bg-ink p-7">
-                  <div className="flex items-center justify-between">
-                    <Icon className="text-amber" size={24} strokeWidth={1.6} />
-                    <span className="font-mono text-[0.7rem] text-white/50">{pad(i + 1)}</span>
-                  </div>
-                  <p className="font-display mt-5 text-lg font-bold uppercase tracking-tight">{title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{detail}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-              <div>
-                <p className="font-display text-2xl font-extrabold uppercase tracking-tight">Need an item that&apos;s not listed?</p>
-                <p className="mt-2 text-sm text-white/65">Send us your item list or tender schedule and we&apos;ll get back with a quotation.</p>
-              </div>
-              <Link
-                href="/contact"
-                className="btn-amber inline-flex items-center gap-2 rounded-sm px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest transition-colors"
-              >
-                Request a Quote
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
+       
+{/* How it works + CTA */}
+<section className="bg-amber py-16 text-ink md:py-20">
+  <div className="container-x">
+    {/* Process Steps */}
+    <div className="grid gap-px overflow-hidden rounded-sm border border-ink/15 bg-ink/15 md:grid-cols-3">
+      {steps.map(({ icon: Icon, title, detail }, i) => (
+        <div
+          key={title}
+          className="bg-white/20 p-7 transition-colors duration-300 hover:bg-white/35"
+        >
+          <div className="flex items-center justify-between">
+            <Icon
+              className="text-ink"
+              size={24}
+              strokeWidth={1.6}
+            />
+
+            <span className="font-mono text-[0.7rem] text-ink/60">
+              {pad(i + 1)}
+            </span>
           </div>
-        </section>
+
+          <p className="font-display mt-5 text-lg font-bold uppercase tracking-tight">
+            {title}
+          </p>
+
+          <p className="mt-2 text-sm leading-relaxed text-ink/75">
+            {detail}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    {/* CTA */}
+    <div className="mt-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <p className="font-display text-2xl font-extrabold uppercase tracking-tight">
+          Need an item that&apos;s not listed?
+        </p>
+
+        <p className="mt-2 text-sm text-ink/75">
+          Send us your item list or tender schedule and we&apos;ll get back with a quotation.
+        </p>
+      </div>
+
+      <Link
+        href="/contact"
+        className="inline-flex items-center gap-2 rounded-sm bg-ink px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:bg-[#333333] hover:shadow-lg"
+      >
+        Request a Quote
+        <ArrowUpRight size={14} />
+      </Link>
+    </div>
+  </div>
+</section>
+
       </main>
       <Footer />
     </>
