@@ -78,7 +78,6 @@ export async function Footer() {
               Contact
             </p>
             <div className="mt-4 space-y-3 text-sm text-white/65">
-              <p>{companyInfo.phones.join(" · ")}</p>
               <p>{companyInfo.email}</p>
               {officeList.map((office, i) => (
                 <p key={`${i}-${office.label}`}>

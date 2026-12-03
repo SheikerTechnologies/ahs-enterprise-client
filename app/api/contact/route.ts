@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   if (organisation.length > 160) return NextResponse.json({ error: "Organisation name is too long." }, { status: 400 });
 
   if (!isDbConfigured()) {
-    return NextResponse.json({ error: "Enquiries are temporarily unavailable. Please call or WhatsApp us." }, { status: 503 });
+    return NextResponse.json({ error: "Enquiries are temporarily unavailable. Please email us or try again later." }, { status: 503 });
   }
 
   const ip = clientIp(req);
@@ -61,6 +61,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[contact] save failed:", err);
-    return NextResponse.json({ error: "Could not send your message. Please try again or call us." }, { status: 500 });
+    return NextResponse.json({ error: "Could not send your message. Please try again or email us." }, { status: 500 });
   }
 }

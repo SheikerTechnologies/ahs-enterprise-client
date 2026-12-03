@@ -1,11 +1,13 @@
 import Image from "next/image";
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { CornerMarks } from "./CornerMarks";
 import { ProprietorMessageContent } from "./ProprietorMessage";
 import type { SiteSettings } from "@/lib/data";
 
-const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+// Contact address shown in the proprietor block only; the footer and the
+// Contact page keep using settings.company.email.
+const PROPRIETOR_EMAIL = "info@ahs-enterprise.com";
 
 export function About({ settings }: { settings: SiteSettings }) {
   const { company, proprietorMessage: message } = settings;
@@ -51,11 +53,7 @@ export function About({ settings }: { settings: SiteSettings }) {
                 {company.proprietor}
               </p>
               <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-widest text-buoy">
-                Proprietor, M/S A H S Enterprise
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                CEO, AHS Properties &amp; Development Ltd. - Managing Director,
-                Sun Solaris Ltd.
+                {company.proprietorTitle}
               </p>
             </div>
           </Reveal>
@@ -70,22 +68,12 @@ export function About({ settings }: { settings: SiteSettings }) {
 
             <div className="mt-10 flex flex-col gap-2 border-t border-ink/10 pt-8">
               <a
-                href={`mailto:${company.email}`}
+                href={`mailto:${PROPRIETOR_EMAIL}`}
                 className="inline-flex items-center gap-2.5 text-sm text-ink transition-colors hover:text-buoy"
               >
                 <Mail size={15} className="shrink-0 text-buoy" aria-hidden />
-                {company.email}
+                {PROPRIETOR_EMAIL}
               </a>
-              {company.phones.map((phone) => (
-                <a
-                  key={phone}
-                  href={telHref(phone)}
-                  className="inline-flex items-center gap-2.5 text-sm text-ink transition-colors hover:text-buoy"
-                >
-                  <Phone size={15} className="shrink-0 text-buoy" aria-hidden />
-                  {phone}
-                </a>
-              ))}
             </div>
           </Reveal>
         </div>

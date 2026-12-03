@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "update-message": "tsx --env-file=.env.local scripts/update-proprietor-message.ts",
+    "clean-contacts": "tsx --env-file=.env.local scripts/remove-contact-details.ts",
     "create-admin": "tsx --env-file=.env.local scripts/create-admin.ts",
     "sync-clients": "tsx --env-file=.env.local scripts/sync-client-extras.ts",
     "import-licenses": "tsx --env-file=.env.local scripts/import-licenses.ts",

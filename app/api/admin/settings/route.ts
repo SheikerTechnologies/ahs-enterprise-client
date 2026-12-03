@@ -19,7 +19,7 @@ export async function PUT(req: Request) {
   try {
     await connectDB();
     await SettingModel.updateOne({ key: "site" }, { $set: { data: parsed.data } }, { upsert: true });
-    // settings appear on every page (footer, WhatsApp button, page data)
+    // settings appear on every page (footer, contact details, page data)
     revalidatePath("/", "layout");
     return NextResponse.json({ ok: true });
   } catch (err) {

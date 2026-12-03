@@ -75,7 +75,7 @@ export function HomeContent({
       <CoverageMap projects={projects} />
       <LicenseHighlights licenses={licenses} />
       <ProprietorTeaser message={settings.proprietorMessage} company={settings.company} />
-      <Faq faqs={settings.faqs} phones={settings.company.phones} />
+      <Faq faqs={settings.faqs} email={settings.company.email} />
       <ContactCta company={settings.company} />
     </>
   );

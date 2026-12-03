@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as Reac
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "./Reveal";
 import type { CompanyInfo, Office } from "@/lib/data";
-import { Phone, Mail, MapPin, Send, MessageCircle, FileDown, CheckCircle2, AlertCircle, Loader2, X } from "lucide-react";
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Loader2, X } from "lucide-react";
 
 type Status = { state: "idle" | "sending" | "success" | "error"; message?: string };
 
@@ -105,16 +105,6 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
               </p>
 
               <div className="mt-10 space-y-5">
-                {companyInfo.phones.map((ph) => (
-                  <a
-                    key={ph}
-                    href={`tel:${ph.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-3 text-sm text-white/85 hover:text-amber transition-colors"
-                  >
-                    <Phone size={16} className="text-amber" />
-                    {ph}
-                  </a>
-                ))}
                 <a
                   href={`mailto:${companyInfo.email}`}
                   className="flex items-center gap-3 text-sm text-white/85 hover:text-amber transition-colors"
@@ -138,24 +128,7 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
                 <span>90.4074° E</span>
               </div>
 
-              <a
-                href={`https://wa.me/${companyInfo.phones[0].replace(/[^\d]/g, "").replace(/^0/, "88")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-sm border border-chart-green-light/40 bg-chart-green-light/10 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-chart-green-light hover:bg-chart-green-light/20 transition-colors"
-              >
-                <MessageCircle size={14} />
-                Chat on WhatsApp
-              </a>
-
-              <a
-                href="/downloads/AHS-Enterprise-Company-Profile.pdf"
-                download
-                className="mt-3 inline-flex items-center gap-2 rounded-sm border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-white/85 hover:border-amber hover:text-amber transition-colors"
-              >
-                <FileDown size={14} />
-                Download Company Profile
-              </a>
+              {/* TODO(owner): restore after the PDF is regenerated without phone numbers */}
             </div>
           </div>
 
@@ -213,15 +186,6 @@ export function Contact({ company: companyInfo, offices = [] }: { company: Compa
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                   {office.address}
                 </p>
-                {office.phone && (
-                  <a
-                    href={`tel:${office.phone.replace(/\s+/g, "")}`}
-                    className="mt-3 inline-flex items-center gap-2 text-sm text-ink hover:text-buoy transition-colors"
-                  >
-                    <Phone size={14} className="text-buoy" />
-                    {office.phone}
-                  </a>
-                )}
               </div>
             ))}
           </div>

@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { ChevronDown, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ArrowUpRight, Mail } from "lucide-react";
 import { Reveal } from "./Reveal";
 import type { FaqItem } from "@/lib/data";
 
 export function Faq({
   faqs,
-  phones,
+  email,
 }: {
   faqs: FaqItem[];
-  phones: string[];
+  email: string;
 }) {
   return (
     <section id="faq" className="relative bg-paper py-24 md:py-32">
@@ -24,7 +24,7 @@ export function Faq({
             </h2>
             <p className="mt-4 max-w-sm text-sm text-ink-muted leading-relaxed">
               Straight answers on our licenses, coverage area, and how to work
-              with us. Can&apos;t find yours? Call us — we answer directly.
+              with us. Can&apos;t find yours? Write to us — we answer directly.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -35,14 +35,12 @@ export function Faq({
                 Ask a Question
                 <ArrowUpRight size={14} />
               </Link>
-              {phones[0] && (
-                <a
-                  href={`tel:${phones[0].replace(/\s+/g, "")}`}
-                  className="font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:text-buoy"
-                >
-                  {phones[0]}
-                </a>
-              )}
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:text-buoy"
+              >
+                <Mail size={14} aria-hidden /> Email us
+              </a>
             </div>
           </Reveal>
 

@@ -21,7 +21,6 @@ export function parseSettings(body: Record<string, unknown>): Result {
 
   if (!name) return { error: "Company: full name is required." };
   if (!shortName) return { error: "Company: short name is required." };
-  if (!phones.length) return { error: "Company: add at least one phone number." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Company: enter a valid email address." };
 
   // Blank rows are dropped; the first office is the primary address.
@@ -29,14 +28,12 @@ export function parseSettings(body: Record<string, unknown>): Result {
     .map((s) => ({
       label: str(obj(s).label, 60),
       address: str(obj(s).address, 300),
-      phone: str(obj(s).phone, 200),
       mapQuery: str(obj(s).mapQuery, 200),
     }))
     .filter((s) => s.label || s.address)
     .map((s) => ({
       label: s.label,
       address: s.address,
-      ...(s.phone ? { phone: s.phone } : {}),
       ...(s.mapQuery ? { mapQuery: s.mapQuery } : {}),
     }));
   if (!offices.length) return { error: "Offices: add at least one office." };

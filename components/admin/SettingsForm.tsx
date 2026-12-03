@@ -110,7 +110,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
     bengaliParagraphs: initial.proprietorMessage.bengaliParagraphs.map((text) => ({ text })),
   });
   const [offices, setOffices] = useState<Row[]>(
-    initial.offices.map((o) => ({ label: o.label, address: o.address, phone: o.phone ?? "", mapQuery: o.mapQuery ?? "" }))
+    initial.offices.map((o) => ({ label: o.label, address: o.address, mapQuery: o.mapQuery ?? "" }))
   );
   const [stats, setStats] = useState<Row[]>(initial.stats.map((s) => ({ ...s })));
   const [capability, setCapability] = useState<Row[]>(initial.capability.map((s) => ({ ...s })));
@@ -192,7 +192,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
           <Text name="c-email" text="Email" value={company.email} onChange={(v) => setC("email", v)} />
         </div>
         <Text name="c-desig" text="Designation (shown under the name)" value={company.designation} onChange={(v) => setC("designation", v)} />
-        <Lines name="c-phones" text="Phone numbers" rows={3} value={company.phones} onChange={(v) => setC("phones", v)} hint="One per line. The first number is also used for the WhatsApp button, so write it like +88 01625-555700." />
+        <Lines name="c-phones" text="Phone numbers (leave empty - none are shown on the site)" rows={3} value={company.phones} onChange={(v) => setC("phones", v)} hint="Optional. No phone numbers are shown on the public site." />
         <div className="grid gap-4 sm:grid-cols-2">
           <Text name="c-prop" text="Proprietor name" value={company.proprietor} onChange={(v) => setC("proprietor", v)} />
           <Text name="c-proptitle" text="Proprietor title" value={company.proprietorTitle} onChange={(v) => setC("proprietorTitle", v)} />
@@ -264,7 +264,6 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
           addText="Add office"
           fields={[
             { key: "label", label: "Label" },
-            { key: "phone", label: "Phone (optional)" },
             { key: "address", label: "Address", area: true },
             { key: "mapQuery", label: "Map search query (optional — defaults to the address)", area: true },
           ]}

@@ -85,7 +85,7 @@ export default async function ServicesPage() {
           riskHandling={settings.riskHandling}
         />
         <ProcessSteps steps={settings.howWeWork} />
-        <Faq faqs={serviceFaqs} phones={settings.company.phones} />
+        <Faq faqs={serviceFaqs} email={settings.company.email} />
         <ContactCta company={settings.company} />
       </main>
       <Footer />

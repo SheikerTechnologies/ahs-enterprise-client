@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MotionProvider } from "@/components/MotionProvider";
 import { getSettings } from "@/lib/content";
 import type { CompanyInfo, Office } from "@/lib/data";
@@ -54,16 +53,6 @@ export const viewport: Viewport = {
   themeColor: "#232321",
 };
 
-/**
- * "+88 01625-555700" → "+8801625555700" (E.164, the format Google expects).
- * A local number entered without the country code ("01625-555700") gets +88 added.
- */
-const toE164 = (phone?: string) => {
-  const digits = phone?.replace(/\D/g, "");
-  if (!digits) return phone || undefined;
-  return `+${digits.startsWith("0") ? `88${digits}` : digits}`;
-};
-
 const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[], socialLinks: string[]) => {
   const allOffices = offices?.length
     ? offices
@@ -83,8 +72,12 @@ const buildJsonLd = (companyInfo: CompanyInfo, offices: Office[], socialLinks: s
     image: `${SITE_URL}/images/logo.png`,
     logo: `${SITE_URL}/images/logo.png`,
     description: DESCRIPTION,
-    telephone: toE164(companyInfo.phones[0]),
-    email: companyInfo.email,
+    email: "info@ahs-enterprise.com",
+    contactPoint: {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      email: "info@ahs-enterprise.com",
+    },
     foundingDate: "2021",
     areaServed: { "@type": "Country", name: "Bangladesh" },
     address: {
@@ -148,7 +141,6 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLd(buildJsonLd(company, offices, socialLinks ?? [])) }}
         />
         <MotionProvider>{children}</MotionProvider>
-        <WhatsAppButton phone={company.phones[0]} />
       </body>
     </html>
   );

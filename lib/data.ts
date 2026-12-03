@@ -1150,13 +1150,15 @@ export const companyInfo = {
   shortName: "AHS Enterprise",
   tagline: "We Build Tomorrow",
   designation: "1st Class Contractor, Importer, Exporter, Supplier & Indenting",
-  phones: ["+88 01625-555700", "+88 01725-555700"],
-  email: "ahsenterprise21@gmail.com",
+  // No phone numbers are shown anywhere on the site; kept optional for the data model.
+  phones: [] as string[],
+  email: "info@ahs-enterprise.com",
   // Kept for backwards compatibility. Always derived from offices[0].address
   // wherever it is displayed — edit the Offices list instead.
   address: "W-20/2, 67/1, China Town, VIP Road, Naya Palton, Dhaka-1000.",
   proprietor: "Md. Sohanur Rahman Sohan",
-  proprietorTitle: "Proprietor, AHS Enterprise",
+  // TODO(owner): may become "CEO, AHS Group".
+  proprietorTitle: "Managing Director, AHS Group",
 };
 
 export type CompanyInfo = typeof companyInfo;
@@ -1195,7 +1197,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "How do I submit a tender enquiry or request a quote?",
-    a: "Reach us by phone, WhatsApp or email on the Contact page, or send your enquiry through the contact form. We typically respond within one business day.",
+    a: "Reach us by email or through the contact form on the Contact page. We typically respond within one business day.",
   },
 ];
 
@@ -1285,22 +1287,23 @@ export const timeline: TimelineEntry[] = [
   },
 ];
 
+// The proprietor's own wording: do not edit, re-punctuate or re-space it.
+// TODO(owner): provide a Bengali version of the new letter.
 export const proprietorMessage: ProprietorMessage = {
-  heading: "Built on Trust, Delivered with Precision",
-  subheading: "Welcome to M/S A H S Enterprise",
+  heading: "Welcome to AHS Enterprise",
+  subheading: "",
   photo: "/images/people/MdSohanurRahmanSohan.jpeg",
   paragraphs: [
-    "Our journey began with a vision - \"We Build Tomorrow\" - to establish a benchmark of unyielding reliability, top-tier quality, and strategic innovation in Bangladesh's most vital sectors. Through M/S. AHS Enterprise we have had the distinct honour of serving as a trusted partner to both the military and civil sectors of our nation.",
-    "From executing high-stakes strategic projects for the Bangladesh Armed Forces through the DGDP, to delivering critical maritime solutions for the Bangladesh Navy (including the prestigious supply of submarine machinery spares), our track record speaks for itself. Our deep-rooted enlistments with premier national authorities - such as Dhaka Cantonment Board, BIWTA, PWD, HED, CAAB, MES, BADC, RAJUK, DPHE, CPA and PPA - reflect a legacy built entirely on trust and flawless execution.",
-    "The same discipline now runs across the AHS Group, alongside our sister concerns AHS Properties & Development Ltd. in real estate and Sun Solaris Limited in renewable energy.",
+    "With a profound sense of gratitude I welcome you to AHS Enterprise. Definitively Our journey began with a vision- \"We Build Tomorrow\" to establish a benchmark of unyielding reliability, top-tier quality, and strategic innovation in Bangladesh's most vital sectors.",
+    "Over the years, through multiple ventures, we have had the distinct honor of serving as trusted partner to both the military and civil sectors of our nation. From executing high-stakes strategic projects for the Bangladesh Armed Forces through the DGDP to delivering submarine machinery spares of BNS Joyjatra for the Bangladesh Navy (including the supply of critical maritime solutions), our track record speaks for itself. Our deep-rooted enlistments with premier national authorities such as- Dhaka Cantonment Board, BIWTA, PWD, HED, CAAB, MES, BADC, RAJUK, DPHE, CPA, PPA and Distributor of Moddhapara Granite & Mining Co. Ltd -reflect a legacy built entirely on trust and flawless execution.",
+    "At AHS Enterprise, our approach has always been guided by three principles: Building with quality that endures, Operating with transparency that builds trust, and Developing with sensitivity to the communities we serve. We don't just build structures; we create environments where modern living aligns with strategic foresight. We bring the same military-grade precision, absolute faithfulness, and uncompromising quality that defined our past successes straight into the property development sector.",
+    "To our clients, partners, and stakeholders: Thank you for your unwavering trust. As we step into this new era of growth, we pledge to continue delivering superior results, pushing the boundaries of innovation, and building a brighter, more sustainable future for generations to come.",
   ],
-  closing:
-    "To our clients, partners, and stakeholders: thank you for your unwavering trust. We pledge to keep delivering superior results and building a stronger future for Bangladesh.",
+  closing: "Thank you for your continued trust & support.",
   bengaliHeading: "",
-  // TODO(owner): proofread / complete Bengali. The Bengali paragraphs from the
-  // source component were not supplied with this change, so they are seeded
-  // empty — the Bengali block stays hidden on the site until text is added here
-  // or in the admin panel. Do not machine-translate.
+  // Retained for the admin panel only: the Bengali letter belongs to an older
+  // version of the message and is not rendered on the site.
+  // TODO(owner): provide a Bengali version of the new letter.
   bengaliParagraphs: [],
 };
 

@@ -11,8 +11,6 @@ import { ProcessSteps } from "@/components/ProcessSteps";
 import { ContactCta } from "@/components/home/ContactCta";
 import { getProjects, getSettings } from "@/lib/content";
 import {
-  Download,
-  FileText,
   Building2,
   Sun,
   HardHat,
@@ -145,38 +143,7 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* Company profile */}
-        <section className="bg-fog pb-20 md:pb-24">
-          <div className="container-x">
-            <Reveal className="relative overflow-hidden rounded-sm bg-buoy p-8 text-white md:p-12">
-              <div className="absolute inset-0 blueprint-grid opacity-40" aria-hidden />
-              <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-                <div className="flex items-start gap-5">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-sm bg-ink">
-                    <FileText className="text-amber" size={26} aria-hidden />
-                  </span>
-                  <div>
-                    <p className="font-display text-2xl font-extrabold uppercase tracking-tight md:text-3xl">
-                      Download Our Company Profile
-                    </p>
-                    <p className="mt-2 max-w-xl text-white/80">
-                      Services, licences, selected projects and contact details in
-                      one PDF — ready to attach to a tender file.
-                    </p>
-                  </div>
-                </div>
-                <a
-                  href="/downloads/AHS-Enterprise-Company-Profile.pdf"
-                  download
-                  className="inline-flex shrink-0 items-center gap-2 self-start rounded-sm bg-ink px-6 py-4 font-mono text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-ink md:self-auto"
-                >
-                  <Download size={16} aria-hidden />
-                  Download PDF
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        {/* TODO(owner): restore after the PDF is regenerated without phone numbers */}
 
         {/* Company timeline */}
         <section className="relative border-t border-ink/10 bg-paper py-20 md:py-28 overflow-hidden">

@@ -70,7 +70,7 @@ export default async function FaqPage() {
                 Still have a question?
               </p>
               <p className="mt-2 text-sm text-white/60">
-                {companyInfo.phones[0]} &middot; {companyInfo.email}
+                {companyInfo.email}
               </p>
               <Link
                 href="/contact"
